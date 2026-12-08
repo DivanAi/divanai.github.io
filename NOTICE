@@ -56,8 +56,21 @@ KULLANILAN ÜÇÜNCÜ TARAF KODU
 --------------------------------------------------------------------------
 DivanAI tek dosyadır ve hiçbir dış kütüphane içermez: CDN, npm paketi,
 font ya da çerçeve kullanılmaz. .docx dışa aktarma ve ZIP paketleme
-kodu bu proje için sıfırdan yazılmıştır. Dolayısıyla bu depoda
-bildirilmesi gereken başka bir telif yoktur.
+kodu bu proje için sıfırdan yazılmıştır.
+
+KOL 157 · ARAYÜZ RÖTUŞU (tasarım yöntemi, kod değil)
+  Kaynak : unslop — https://github.com/heydamir/unslop
+  Yazar  : Damir Sokolovsky (@heydamir)
+  Lisans : Creative Commons Attribution 4.0 International (CC BY 4.0)
+           https://creativecommons.org/licenses/by/4.0/
+  Ne alındı: denetim listesi (references/signs.md) ve başlangıç değerleri
+           (references/tokens.md) yöntem olarak kullanıldı; DivanAI'nin
+           görsel zanaatı bu ölçütlere göre düzeltildi (gradyan metin,
+           aurora lekeleri, glow, emoji ikonlar, büyük harf etiketler,
+           harf aralığı, hareket eğrisi). Repodan KOD alınmadı.
+  Değişiklik: DivanAI'nin kendi renk, tip ve düzen sistemine uyarlandı;
+           bu bir UYARLAMADIR (adapted material), orijinal değildir.
+KALAN: yukarıdakiler dışında bildirilmesi gereken başka bir telif yoktur.
 
 --------------------------------------------------------------------------
 KADRO — HAZIR GÖREV ŞABLONLARI

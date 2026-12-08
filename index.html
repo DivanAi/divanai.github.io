@@ -174,9 +174,9 @@ html,body{height:100%}
   --user:hsl(38 70% 32%);
 }
 /* defter: başlık ve etiketler */
-:root[data-palette="paper"] .brandtext b{font-family:var(--serif);font-weight:600;letter-spacing:.005em}
-:root[data-palette="paper"] .brandtext span{font-family:var(--mono);font-style:italic;letter-spacing:.02em}
-:root[data-palette="paper"] .sec>h3{font-family:var(--mono);letter-spacing:.16em}
+:root[data-palette="paper"] .brandtext b{font-family:var(--serif);font-weight:600;letter-spacing:0.02em}
+:root[data-palette="paper"] .brandtext span{font-family:var(--mono);font-style:italic;letter-spacing:0.02em}
+:root[data-palette="paper"] .sec>h3{font-family:var(--mono);letter-spacing:0.02em}
 :root[data-palette="paper"] .hero h1{letter-spacing:-.015em}
 :root[data-palette="paper"] .topicText{letter-spacing:-.005em}
 :root[data-palette="paper"] .btn.primary,
@@ -188,7 +188,9 @@ body{
   -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
   overflow:hidden;
 }
-body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:var(--aurora);transition:opacity .2s}
+/* KOL 157 · unslop: sayfanın arkasındaki bulanık renk lekeleri (aurora) kaldırıldı.
+   Zemin tek düz renk kalsın; derinlik yüzey basamakları ve ince çizgilerden gelsin. */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:none}
 ::selection{background:rgba(var(--accrgb),.28)}
 button{font-family:inherit}
 a{color:var(--link)}
@@ -245,7 +247,7 @@ a{color:var(--link)}
 #railSlot .rail{display:block}
 #railSlot .railModels{margin-top:8px}
 #railSlot .railFoot{margin-top:8px;padding:0;border:0;display:flex;justify-content:center}
-#railSlot .railFoot .pill{font-size:10px;padding:3px 10px;letter-spacing:.05em}
+#railSlot .railFoot .pill{font-size:10px;padding:3px 10px;letter-spacing:0.02em}
 @media (max-width:900px){
   #railSlot .modes{position:static;padding:0 0 6px;background:none;backdrop-filter:none;-webkit-backdrop-filter:none}
   #railSlot .modeBtn{flex:1 1 140px}
@@ -270,7 +272,7 @@ a{color:var(--link)}
 .brandtext::after{content:"";position:absolute;left:1px;right:0;bottom:0;height:2px;width:auto;border-radius:2px;
   background:linear-gradient(90deg,#a2673a,#d8ab63,transparent);
   transform:scaleX(0);transform-origin:left;
-  transition:transform .35s cubic-bezier(.2,.7,.3,1)}
+  transition:transform .35s cubic-bezier(.22,1,.36,1)}
 .brand:hover .brandtext::after{transform:scaleX(1)}
 :root[data-palette="night"] .brandtext::after{background:linear-gradient(90deg,#f5c76a,#d8ab63,transparent)}
 @media (prefers-reduced-motion:reduce){ .brandtext::after{transition:none} .brand:hover .logo{transform:none} }
@@ -288,7 +290,7 @@ a{color:var(--link)}
 .brandtext b i{font-style:normal;color:#f0c268}
 .brand:hover .brandtext b{border-color:rgba(240,206,140,.62)}
 .brandtext span{
-  font-family:var(--mono);font-style:italic;font-size:11px;letter-spacing:.01em;
+  font-family:var(--mono);font-style:italic;font-size:11px;letter-spacing:0.02em;
   color:#7a6a4f;margin:6px 0 0 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;
 }
 .brand:focus-visible{outline:2px solid rgba(var(--accrgb),.8);outline-offset:3px}
@@ -298,7 +300,7 @@ a{color:var(--link)}
 .langPick{display:inline-flex;align-items:center;gap:3px;padding:3px;border-radius:11px;
   background:rgba(var(--w),.04);border:1px solid var(--line)}
 .langBtn{display:grid;place-items:center;width:32px;height:26px;padding:0;border:0;border-radius:8px;
-  background:transparent;cursor:pointer;opacity:.55;transition:.15s}
+  background:transparent;cursor:pointer;opacity:.55;transition:background-color .16s cubic-bezier(.22,1,.36,1),border-color .16s cubic-bezier(.22,1,.36,1),color .16s cubic-bezier(.22,1,.36,1),opacity .16s cubic-bezier(.22,1,.36,1),transform .16s cubic-bezier(.22,1,.36,1)}
 .langBtn svg{display:block;border-radius:2px;box-shadow:0 0 0 1px rgba(var(--w),.14)}
 .langBtn:hover{opacity:.9;background:rgba(var(--w),.06)}
 .langBtn.on{opacity:1;background:rgba(var(--accrgb),.14);box-shadow:0 0 0 1px rgba(var(--accrgb),.4) inset}
@@ -306,7 +308,7 @@ a{color:var(--link)}
 
 .pill{
   display:inline-flex;align-items:center;gap:6px;
-  font-size:11px;letter-spacing:.06em;text-transform:uppercase;
+  font-size:11px;letter-spacing:0.02em;text-transform:none;
   padding:5px 10px;border-radius:999px;border:1px solid var(--line2);
   color:var(--muted);background:rgba(var(--w),.03);white-space:nowrap;
   max-width:100%;overflow:hidden;
@@ -320,14 +322,14 @@ a{color:var(--link)}
 #settingsBtn.iconOnly{padding:9px 10px}
 #settingsBtn.iconOnly svg{width:16px;height:16px}
 .pill .led{width:6px;height:6px;border-radius:50%;background:var(--dim)}
-.pill[data-mode="demo"] .led{background:var(--acc);box-shadow:0 0 10px rgba(var(--accrgb),.7)}
+.pill[data-mode="demo"] .led{background:var(--acc)}
 .pill[data-mode="live"]{border-color:rgba(var(--okrgb),.35);color:var(--okInk);background:rgba(var(--okrgb),.08)}
-.pill[data-mode="live"] .led{background:var(--okDot);box-shadow:0 0 10px rgba(var(--okrgb),.8)}
+.pill[data-mode="live"] .led{background:var(--okDot)}
 
 /* ---------------- Buttons ---------------- */
 .btn{
   appearance:none;border:1px solid var(--line2);background:rgba(var(--w),.04);
-  color:var(--text);font-size:12.5px;font-weight:550;letter-spacing:.01em;
+  color:var(--text);font-size:12.5px;font-weight:550;letter-spacing:0.02em;
   padding:8px 13px;border-radius:11px;cursor:pointer;white-space:nowrap;
   transition:background .16s,border-color .16s,transform .12s,color .16s;
   display:inline-flex;align-items:center;gap:7px;
@@ -362,27 +364,27 @@ a{color:var(--link)}
 /* destek paneli (kalp simgesi) */
 .supportPop{position:fixed;z-index:80;width:290px;padding:10px;border-radius:14px;
   background:var(--panelSolid);border:1px solid rgba(var(--w),.1);box-shadow:0 18px 42px rgba(0,0,0,.55)}
-.spHead{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim,var(--muted));padding:2px 6px 8px}
+.spHead{font-size:10.5px;letter-spacing:0.02em;text-transform:none;color:var(--dim,var(--muted));padding:2px 6px 8px}
 
 /* ---------------- Geçmiş paneli ---------------- */
 .histPop{position:fixed;z-index:80;width:352px;max-width:calc(100vw - 16px);padding:10px;border-radius:14px;
   background:var(--panelSolid);border:1px solid rgba(var(--w),.1);box-shadow:0 18px 42px rgba(0,0,0,.55)}
-.hpHead{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim,var(--muted));
+.hpHead{font-size:10.5px;letter-spacing:0.02em;text-transform:none;color:var(--dim,var(--muted));
   padding:2px 6px 8px;display:flex;gap:6px;align-items:baseline}
-.hpCount{font-size:10px;letter-spacing:.04em;color:var(--dim);text-transform:none}
+.hpCount{font-size:10px;letter-spacing:0.02em;color:var(--dim);text-transform:none}
 .hpList{display:flex;flex-direction:column;gap:4px;max-height:min(56vh,340px);overflow-y:auto;padding-right:2px}
 .hpList::-webkit-scrollbar{width:8px}
 .hpList::-webkit-scrollbar-thumb{background:rgba(var(--w),.1);border-radius:8px;border:2px solid transparent;background-clip:padding-box}
-.hpItem{display:flex;align-items:stretch;gap:2px;border-radius:10px;border:1px solid transparent;transition:.14s}
+.hpItem{display:flex;align-items:stretch;gap:2px;border-radius:10px;border:1px solid transparent;transition:background-color .16s cubic-bezier(.22,1,.36,1),border-color .16s cubic-bezier(.22,1,.36,1),color .16s cubic-bezier(.22,1,.36,1),opacity .16s cubic-bezier(.22,1,.36,1),transform .16s cubic-bezier(.22,1,.36,1)}
 .hpItem:hover{background:rgba(var(--accrgb),.07);border-color:rgba(var(--accrgb),.26)}
 .hpItem.fav{background:rgba(var(--accrgb),.045)}
 .hpItem.fav:hover{background:rgba(var(--accrgb),.1)}
 .hpStar{flex:0 0 auto;width:26px;background:none;border:0;color:var(--dim);font-size:14px;line-height:1;cursor:pointer;
-  border-radius:8px;transition:.14s;padding:0}
+  border-radius:8px;transition:background-color .16s cubic-bezier(.22,1,.36,1),border-color .16s cubic-bezier(.22,1,.36,1),color .16s cubic-bezier(.22,1,.36,1),opacity .16s cubic-bezier(.22,1,.36,1),transform .16s cubic-bezier(.22,1,.36,1);padding:0}
 .hpStar:hover{color:var(--accGradA);background:rgba(var(--accrgb),.12)}
 .hpStar.on{color:var(--acc)}
 .hpStar.on:hover{color:var(--acc3)}
-.hpSep{font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);padding:7px 8px 3px}
+.hpSep{font-size:9.5px;letter-spacing:0.02em;text-transform:none;color:var(--dim);padding:7px 8px 3px}
 .hpSep:first-child{padding-top:2px}
 .hpItem.on{background:rgba(var(--accrgb),.1);border-color:rgba(var(--accrgb),.4)}
 .hpOpen{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;text-align:left;background:none;border:0;
@@ -391,7 +393,7 @@ a{color:var(--link)}
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .hpMeta{font-size:10.5px;color:var(--muted)}
 .hpDel{flex:0 0 auto;width:26px;background:none;border:0;color:var(--dim);font-size:15px;line-height:1;cursor:pointer;
-  border-radius:8px;transition:.14s}
+  border-radius:8px;transition:background-color .16s cubic-bezier(.22,1,.36,1),border-color .16s cubic-bezier(.22,1,.36,1),color .16s cubic-bezier(.22,1,.36,1),opacity .16s cubic-bezier(.22,1,.36,1),transform .16s cubic-bezier(.22,1,.36,1)}
 .hpDel:hover{background:rgba(var(--badrgb),.14);color:var(--badInk)}
 .hpEmpty{margin:8px 4px 10px;font-size:11.5px;line-height:1.5;color:var(--muted);text-align:center}
 .hpFoot{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px;padding-top:9px;border-top:1px solid rgba(var(--w),.07)}
@@ -402,7 +404,7 @@ a{color:var(--link)}
 .spList{display:flex;flex-direction:column;gap:4px}
 .spRow{display:grid;grid-template-columns:1fr auto;grid-template-areas:"name arrow" "desc arrow";
   gap:1px 8px;align-items:center;text-decoration:none;padding:8px 9px;border-radius:10px;
-  border:1px solid transparent;transition:.14s}
+  border:1px solid transparent;transition:background-color .16s cubic-bezier(.22,1,.36,1),border-color .16s cubic-bezier(.22,1,.36,1),color .16s cubic-bezier(.22,1,.36,1),opacity .16s cubic-bezier(.22,1,.36,1),transform .16s cubic-bezier(.22,1,.36,1)}
 .spRow:hover{background:rgba(var(--accrgb),.08);border-color:rgba(var(--accrgb),.3)}
 .spName{grid-area:name;font-size:12px;font-weight:600;color:var(--text)}
 .spDesc{grid-area:desc;font-size:10px;color:var(--dim,var(--muted))}
@@ -414,7 +416,7 @@ a{color:var(--link)}
 .btn svg{flex:0 0 auto}
 .mini{
   appearance:none;border:1px solid var(--line);background:rgba(var(--w),.05);color:var(--muted);
-  font-size:11px;padding:5px 9px;border-radius:8px;cursor:pointer;transition:.15s;white-space:nowrap;
+  font-size:11px;padding:5px 9px;border-radius:8px;cursor:pointer;transition:background-color .16s cubic-bezier(.22,1,.36,1),border-color .16s cubic-bezier(.22,1,.36,1),color .16s cubic-bezier(.22,1,.36,1),opacity .16s cubic-bezier(.22,1,.36,1),transform .16s cubic-bezier(.22,1,.36,1);white-space:nowrap;
 }
 .mini:hover{color:var(--text);border-color:var(--line2);background:rgba(var(--w),.09)}
 
@@ -468,49 +470,50 @@ a{color:var(--link)}
 .wrap{max-width:1080px;margin:0 auto}
 
 /* ---------------- Hero / empty state ---------------- */
-.hero{padding:10px 0 2px;animation:rise .5s ease both}
+.hero{padding:10px 0 2px;animation:rise .5s cubic-bezier(.22,1,.36,1) both}
 .hero h1{
   font-family:var(--serif);font-weight:500;letter-spacing:-.02em;
   font-size:clamp(30px,4.6vw,46px);line-height:1.08;margin:0 0 10px;
 }
 .hero h1 em{
   font-style:normal;
-  background:var(--heroGrad);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
+  /* KOL 157 · unslop rötuşu: gradyanlı başlık yerine tek renk vurgu.
+     Sebep: gradyan metin, tasarım kararı değil model alışkanlığı; okunurluğu da düşürüyor. */
+  color:var(--acc);
 }
 .hero .sub{max-width:88ch;color:var(--muted);font-size:14.5px;line-height:1.5;margin:0 0 14px}
 .goals{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
 .goals button{
   appearance:none;border:1px solid var(--line);background:rgba(var(--w),.03);color:var(--muted);
-  font-size:12.5px;padding:7px 12px;border-radius:999px;cursor:pointer;transition:.16s;
+  font-size:12.5px;padding:7px 12px;border-radius:999px;cursor:pointer;transition:background-color .16s cubic-bezier(.22,1,.36,1),border-color .16s cubic-bezier(.22,1,.36,1),color .16s cubic-bezier(.22,1,.36,1),opacity .16s cubic-bezier(.22,1,.36,1),transform .16s cubic-bezier(.22,1,.36,1);
 }
 .goals button:hover{color:var(--text);border-color:var(--line2);background:rgba(var(--w),.06)}
 .goals button.on{color:var(--accInk);background:linear-gradient(180deg,var(--accGradA),var(--accGradB));border-color:transparent;font-weight:600}
 .examples{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:12px;color:var(--dim)}
 .examples .chip{
   appearance:none;border:1px dashed rgba(var(--w),.16);background:transparent;color:var(--muted);
-  font-size:12px;padding:6px 11px;border-radius:999px;cursor:pointer;transition:.16s;text-align:left;
+  font-size:12px;padding:6px 11px;border-radius:999px;cursor:pointer;transition:background-color .16s cubic-bezier(.22,1,.36,1),border-color .16s cubic-bezier(.22,1,.36,1),color .16s cubic-bezier(.22,1,.36,1),opacity .16s cubic-bezier(.22,1,.36,1),transform .16s cubic-bezier(.22,1,.36,1);text-align:left;
 }
 .examples .chip:hover{color:var(--text);border-color:rgba(var(--accrgb),.5);background:rgba(var(--accrgb),.06)}
 
 /* ---------------- Session: topic card ---------------- */
-.session{animation:rise .4s ease both}
+.session{animation:rise .4s cubic-bezier(.22,1,.36,1) both}
 .topicCard{
   position:relative;border:1px solid var(--line);border-radius:20px;padding:15px 18px 13px;
   background:linear-gradient(180deg,rgba(var(--w),.055),rgba(var(--w),.018));
   box-shadow:0 20px 50px -40px #000;
 }
 .topicCard .tag{
-  font-size:9.5px;letter-spacing:.2em;color:var(--dim);margin-bottom:7px;display:flex;align-items:center;gap:8px;
+  font-size:9.5px;letter-spacing:0.02em;color:var(--dim);margin-bottom:7px;display:flex;align-items:center;gap:8px;
 }
 .topicCard .tag::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,var(--line),transparent)}
 .topicText{font-family:var(--serif);font-size:clamp(18px,2.3vw,23px);line-height:1.28;letter-spacing:-.01em;color:var(--text);word-break:break-word}
 .topicMeta{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:9px;font-size:11.5px;color:var(--dim)}
 .topicMeta .mini{margin-left:auto}
 .condBadge{
-  appearance:none;cursor:pointer;font:inherit;font-size:9.5px;letter-spacing:.1em;font-weight:700;
+  appearance:none;cursor:pointer;font:inherit;font-size:9.5px;letter-spacing:0.02em;font-weight:700;
   padding:3px 8px;border-radius:6px;border:1px solid rgba(var(--accrgb),.32);
-  background:rgba(var(--accrgb),.1);color:var(--acc3);white-space:nowrap;transition:.15s;
+  background:rgba(var(--accrgb),.1);color:var(--acc3);white-space:nowrap;transition:background-color .16s cubic-bezier(.22,1,.36,1),border-color .16s cubic-bezier(.22,1,.36,1),color .16s cubic-bezier(.22,1,.36,1),opacity .16s cubic-bezier(.22,1,.36,1),transform .16s cubic-bezier(.22,1,.36,1);
 }
 .condBadge:hover{background:rgba(var(--accrgb),.18)}
 .condBadge.live{color:var(--okInk);border-color:rgba(var(--okrgb),.34);background:rgba(var(--okrgb),.1)}
@@ -519,28 +522,28 @@ a{color:var(--link)}
 /* ---------------- Stage / seats ---------------- */
 .stage{position:relative;margin:16px 0 2px;padding-bottom:20px}
 .statusRow{display:flex;align-items:center;gap:10px;margin:0 2px 9px;min-height:18px}
-.statusText{font-size:11.5px;letter-spacing:.02em;color:var(--muted);display:inline-flex;align-items:center;gap:8px}
-.statusText .led{width:5px;height:5px;border-radius:50%;background:var(--acc);box-shadow:0 0 8px rgba(var(--accrgb),.8);animation:pulse 1.6s infinite}
+.statusText{font-size:11.5px;letter-spacing:0.02em;color:var(--muted);display:inline-flex;align-items:center;gap:8px}
+.statusText .led{width:5px;height:5px;border-radius:50%;background:var(--acc)}
 .statusText.done .led{background:var(--gpt);box-shadow:0 0 8px rgba(var(--okrgb),.7);animation:none}
-.prog{margin-left:auto;font-size:10.5px;color:var(--dim);letter-spacing:.08em;text-transform:uppercase}
+.prog{margin-left:auto;font-size:10.5px;color:var(--dim);letter-spacing:0.02em;text-transform:none}
 .seats{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:9px}
 .seat{
   --sp:var(--muted);
   display:flex;align-items:center;gap:9px;min-width:0;
   padding:9px 10px;border-radius:14px;border:1px solid var(--line);
   background:rgba(var(--w),.032);
-  transition:transform .3s cubic-bezier(.2,.7,.3,1),border-color .3s,background .3s,box-shadow .3s,opacity .3s;
+  transition:transform .3s cubic-bezier(.22,1,.36,1),border-color .3s,background .3s,box-shadow .3s,opacity .3s;
 }
 .seat .av{
   flex:0 0 31px;width:31px;height:31px;border-radius:10px;display:grid;place-items:center;
-  font-size:10.5px;font-weight:750;letter-spacing:.03em;
+  font-size:10.5px;font-weight:750;letter-spacing:0.02em;
   color:var(--sp);background:color-mix(in srgb,var(--sp) 15%,transparent);
   border:1px solid color-mix(in srgb,var(--sp) 30%,transparent);
 }
 .seat .who{min-width:0;display:flex;flex-direction:column;line-height:1.16}
 .seat .nm{font-size:12.5px;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:4px}
 .seat .crown{color:var(--acc);font-size:10px;line-height:1}
-.seat .rl{font-size:9.5px;color:var(--dim);letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seat .rl{font-size:9.5px;color:var(--dim);letter-spacing:0.02em;text-transform:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .seat .st{margin-left:auto;font-size:9.5px;color:var(--dim);white-space:nowrap;flex:0 0 auto}
 .seat[data-state="speaking"]{
   border-color:color-mix(in srgb,var(--sp) 55%,transparent);
@@ -607,12 +610,12 @@ a{color:var(--link)}
 
 /* ---------------- Transcript ---------------- */
 .transcript{margin-top:16px;padding-bottom:8px}
-.divider{display:flex;align-items:center;gap:12px;margin:22px 2px 4px;color:var(--dim);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase}
+.divider{display:flex;align-items:center;gap:12px;margin:22px 2px 4px;color:var(--dim);font-size:10.5px;letter-spacing:0.02em;text-transform:none}
 .divider::before,.divider::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--line),transparent)}
-.msg{display:grid;grid-template-columns:34px minmax(0,1fr);gap:11px;margin:13px 0;animation:rise .32s cubic-bezier(.2,.7,.3,1) both}
+.msg{display:grid;grid-template-columns:34px minmax(0,1fr);gap:11px;margin:13px 0;animation:rise .32s cubic-bezier(.22,1,.36,1) both}
 .msg .avatar{
   width:34px;height:34px;border-radius:11px;display:grid;place-items:center;
-  font-size:11px;font-weight:750;letter-spacing:.02em;margin-top:1px;
+  font-size:11px;font-weight:750;letter-spacing:0.02em;margin-top:1px;
   color:var(--sp);background:color-mix(in srgb,var(--sp) 14%,transparent);
   border:1px solid color-mix(in srgb,var(--sp) 28%,transparent);
 }
@@ -636,8 +639,8 @@ a{color:var(--link)}
 .msg.streaming .bubble{border-color:color-mix(in srgb, var(--sp) 62%, transparent)}
 .mhead{display:flex;align-items:baseline;gap:8px;margin-bottom:4px;flex-wrap:wrap}
 .mhead .nm{font-size:12.5px;font-weight:650;color:color-mix(in srgb, var(--sp) 55%, var(--text))}
-.mhead .rl{font-size:10px;color:var(--dim);letter-spacing:.05em;text-transform:uppercase}
-.mhead .rd{margin-left:auto;font-size:10px;color:var(--dim);letter-spacing:.06em;white-space:nowrap}
+.mhead .rl{font-size:10px;color:var(--dim);letter-spacing:0.02em;text-transform:none}
+.mhead .rd{margin-left:auto;font-size:10px;color:var(--dim);letter-spacing:0.02em;white-space:nowrap}
 .md{font-size:14.5px;line-height:1.66;color:var(--text);overflow-wrap:anywhere}
 .md p{margin:.3em 0 .55em}
 .md p:last-child{margin-bottom:0}
@@ -647,10 +650,10 @@ a{color:var(--link)}
 .md strong{color:var(--text);font-weight:650}
 .md em{color:var(--muted)}
 .md code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:rgba(var(--w),.08);border:1px solid rgba(var(--w),.06);padding:1px 5px;border-radius:5px}
-.md h4{margin:.5em 0 .25em;font-size:13px;letter-spacing:.02em;color:var(--text)}
+.md h4{margin:.5em 0 .25em;font-size:13px;letter-spacing:0.02em;color:var(--text)}
 
 .msg.summary{grid-template-columns:1fr}
-.msg.user .bubble{background:linear-gradient(168deg,rgba(var(--accrgb),.20),rgba(var(--accrgb),.07));border-color:rgba(var(--accrgb),.38);border-radius:15px}
+.msg.user .bubble{background:rgba(var(--accrgb),.12);border-color:rgba(var(--accrgb),.30);border-radius:15px}
 .md .mention{color:var(--acc3);background:rgba(var(--accrgb),.1);border-radius:5px;padding:0 4px;font-weight:600;white-space:nowrap}
 .caret{display:inline-block;width:2px;height:1em;margin-left:2px;vertical-align:-2px;background:currentColor;opacity:.5;animation:pulse .85s infinite}
 .msg.user .bubble::before{display:none}
@@ -671,8 +674,8 @@ a{color:var(--link)}
   width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:13px;
   background:rgba(var(--accrgb),.16);border:1px solid rgba(var(--accrgb),.3);color:var(--acc);
 }
-.summaryCard .shead .t{font-size:12.5px;font-weight:650;color:var(--acc3);letter-spacing:.02em}
-.summaryCard .shead .m{font-size:10.5px;color:rgba(var(--accrgb),.62);margin-left:auto;letter-spacing:.05em}
+.summaryCard .shead .t{font-size:12.5px;font-weight:650;color:var(--acc3);letter-spacing:0.02em}
+.summaryCard .shead .m{font-size:10.5px;color:rgba(var(--accrgb),.62);margin-left:auto;letter-spacing:0.02em}
 .summaryCard .md{color:var(--text)}
 .summaryCard .md strong{color:var(--acc3)}
 
@@ -687,8 +690,8 @@ a{color:var(--link)}
   border:1px solid rgba(var(--w),.12);background:rgba(var(--w),.04);color:inherit}
 .seatSrcRow input.seatKey{flex:1 1 130px;min-width:110px;font:inherit;font-size:11.5px;padding:5px 8px;border-radius:8px;
   border:1px solid rgba(var(--w),.12);background:rgba(var(--w),.04);color:inherit}
-.seatWarn{font-size:10.5px;color:var(--badInk);letter-spacing:.04em}
-.srcBadge{margin-left:6px;font-size:10px;letter-spacing:.03em;padding:1px 6px;border-radius:99px;
+.seatWarn{font-size:10.5px;color:var(--badInk);letter-spacing:0.02em}
+.srcBadge{margin-left:6px;font-size:10px;letter-spacing:0.02em;padding:1px 6px;border-radius:99px;
   border:1px solid rgba(140,190,255,.35);color:var(--link);white-space:nowrap;max-width:92px;overflow:hidden;text-overflow:ellipsis}
 
 /* test sonucu: ne yapmalı */
@@ -700,12 +703,12 @@ a{color:var(--link)}
 .testTips a{color:var(--link)}
 
 /* bağlantı ızgarası: grup başlıkları + özel bağlantı düğmeleri */
-.gwTitle{grid-column:1/-1;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim,var(--muted));margin:10px 0 2px}
+.gwTitle{grid-column:1/-1;font-size:10.5px;letter-spacing:0.02em;text-transform:none;color:var(--dim,var(--muted));margin:10px 0 2px}
 .gwTitle:first-child{margin-top:0}
 /* "＋ Diğer servisler (12) · ücretli olabilir" — katlanmış başlık, düğme gibi davranır */
 .gwTitle.gwMore{display:block;width:100%;text-align:left;background:rgba(var(--w),.03);
   border:1px dashed rgba(var(--w),.14);border-radius:9px;padding:9px 11px;cursor:pointer;
-  letter-spacing:.04em;text-transform:none;font-size:11.5px;color:var(--dim,var(--muted))}
+  letter-spacing:0.02em;text-transform:none;font-size:11.5px;color:var(--dim,var(--muted))}
 .gwTitle.gwMore:hover{background:rgba(var(--w),.06);color:var(--txt,var(--text))}
 .gw{position:relative}
 .gw.gwNew{border-style:dashed}
@@ -713,7 +716,7 @@ a{color:var(--link)}
   border-radius:6px;font-size:14px;color:var(--dim,var(--muted));cursor:pointer}
 .gwDel:hover{background:rgba(var(--badrgb),.15);color:var(--badInk)}
 /* kart ister / istemez etiketi: sol üst köşe */
-.gw .gwCard{position:absolute;top:5px;left:6px;font-size:9px;letter-spacing:.02em;line-height:1;
+.gw .gwCard{position:absolute;top:5px;left:6px;font-size:9px;letter-spacing:0.02em;line-height:1;
   padding:3px 5px;border-radius:5px;border:1px solid transparent;white-space:nowrap}
 .gw .gwCard.ok{color:var(--okInk);background:rgba(90,220,170,.12);border-color:rgba(90,220,170,.3)}
 .gw .gwCard.no{color:var(--acc3);background:rgba(240,180,90,.1);border-color:rgba(240,180,90,.26)}
@@ -723,21 +726,21 @@ a{color:var(--link)}
 /* ana ekranın altındaki sessiz destek satırı: göze batmaz, üzerine gelince belli olur */
 .supportRow{margin:18px 0 2px;display:flex;flex-direction:column;align-items:flex-start;gap:5px}
 .supportBtn{display:inline-flex;align-items:center;gap:5px;text-decoration:none;font-size:11px;
-  color:var(--dim,var(--dim));padding:3px 8px 3px 6px;border:1px solid transparent;border-radius:8px;transition:.15s}
+  color:var(--dim,var(--dim));padding:3px 8px 3px 6px;border:1px solid transparent;border-radius:8px;transition:background-color .16s cubic-bezier(.22,1,.36,1),border-color .16s cubic-bezier(.22,1,.36,1),color .16s cubic-bezier(.22,1,.36,1),opacity .16s cubic-bezier(.22,1,.36,1),transform .16s cubic-bezier(.22,1,.36,1)}
 .supportBtn:hover{color:var(--acc3);border-color:rgba(var(--accrgb),.3);background:rgba(var(--accrgb),.07)}
 .supportBtn.soon{opacity:.6;cursor:default;border-style:dashed;border-color:rgba(var(--w),.09)}
 .supportBtn.soon:hover{color:var(--dim,var(--dim));border-color:rgba(var(--w),.09);background:transparent}
 .supportBtn svg{opacity:.8}
 .supportNote{font-size:10.5px;color:var(--dim,var(--dim));padding-left:8px}
 .supportThanks{font-size:10px;color:var(--dim,var(--dim));opacity:.75;padding-left:8px;line-height:1.4}
-.supportThanks::first-letter{text-transform:uppercase}
+.supportThanks::first-letter{text-transform:none}
 
 /* "3 adımda anahtar" kartı (ana ekran + ayarlar notu) */
 .keyCard{margin:12px 0 4px;padding:10px 13px;border:1px solid rgba(var(--accrgb),.28);border-radius:13px;
   background:linear-gradient(180deg,rgba(var(--accrgb),.09),rgba(var(--accrgb),.03));max-width:560px;text-align:left}
 .kcHead{font-size:12px;color:var(--acc3);font-weight:600;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .kcHide{margin-left:auto;font-size:10.5px;padding:3px 8px}
-.kcFree{font-size:9.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--okInk);
+.kcFree{font-size:9.5px;font-weight:600;letter-spacing:0.02em;text-transform:none;color:var(--okInk);
   background:rgba(90,220,170,.13);border:1px solid rgba(90,220,170,.3);border-radius:5px;padding:2px 6px}
 .kcSteps{margin:6px 0 8px 18px;padding:0;font-size:11.5px;line-height:1.5;color:var(--muted,var(--muted))}
 .kcSteps li{margin:3px 0}
@@ -756,10 +759,10 @@ a{color:var(--link)}
 .hintRight{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
 .quotaChip{display:inline-flex;align-items:baseline;gap:6px;padding:3px 9px;border-radius:999px;
   border:1px solid var(--line);background:rgba(var(--w),.03);color:var(--muted);
-  font:inherit;font-size:11px;cursor:pointer;transition:.15s;white-space:nowrap}
+  font:inherit;font-size:11px;cursor:pointer;transition:background-color .16s cubic-bezier(.22,1,.36,1),border-color .16s cubic-bezier(.22,1,.36,1),color .16s cubic-bezier(.22,1,.36,1),opacity .16s cubic-bezier(.22,1,.36,1),transform .16s cubic-bezier(.22,1,.36,1);white-space:nowrap}
 .quotaChip[hidden]{display:none}
 .quotaChip:hover{border-color:var(--line2);color:var(--text)}
-.quotaChip .qNum{font-weight:700;font-size:12px;letter-spacing:.01em}
+.quotaChip .qNum{font-weight:700;font-size:12px;letter-spacing:0.02em}
 .quotaChip .qNum i{font-style:normal;font-weight:400;opacity:.55;font-size:10.5px}
 .quotaChip .qSub{font-size:10.5px;opacity:.75}
 .quotaChip.ok{border-color:rgba(var(--okrgb),.28);color:var(--okInk);background:rgba(var(--okrgb),.06)}
@@ -826,7 +829,7 @@ input.fieldErr, select.fieldErr{border-color:rgba(var(--badrgb),.65)!important;b
 .send{
   flex:0 0 auto;width:40px;height:40px;border-radius:13px;border:1px solid rgba(var(--w),.16);
   background:linear-gradient(180deg,var(--accGradA),var(--accGradB));color:var(--accInk);cursor:pointer;
-  display:grid;place-items:center;transition:.15s;
+  display:grid;place-items:center;transition:background-color .16s cubic-bezier(.22,1,.36,1),border-color .16s cubic-bezier(.22,1,.36,1),color .16s cubic-bezier(.22,1,.36,1),opacity .16s cubic-bezier(.22,1,.36,1),transform .16s cubic-bezier(.22,1,.36,1);
 }
 .send:hover{filter:brightness(1.06)}
 .send:active{transform:translateY(1px)}
@@ -841,7 +844,7 @@ input.fieldErr, select.fieldErr{border-color:rgba(var(--badrgb),.65)!important;b
 .attachBtn{
   flex:0 0 auto;width:34px;height:34px;margin:3px 0 3px -4px;border-radius:11px;
   border:1px solid transparent;background:transparent;color:var(--dim);cursor:pointer;
-  display:grid;place-items:center;transition:.15s;
+  display:grid;place-items:center;transition:background-color .16s cubic-bezier(.22,1,.36,1),border-color .16s cubic-bezier(.22,1,.36,1),color .16s cubic-bezier(.22,1,.36,1),opacity .16s cubic-bezier(.22,1,.36,1),transform .16s cubic-bezier(.22,1,.36,1);
 }
 .attachBtn:hover{color:var(--text);background:rgba(var(--w),.07);border-color:var(--line)}
 .attachBtn:active{transform:translateY(1px)}
@@ -895,10 +898,10 @@ input.fieldErr, select.fieldErr{border-color:rgba(var(--badrgb),.65)!important;b
 .drawer{
   position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);z-index:50;
   background:var(--drawer);border-left:1px solid var(--line2);display:flex;flex-direction:column;
-  animation:slideIn .26s cubic-bezier(.2,.7,.3,1) both;box-shadow:-30px 0 80px -40px #000;
+  animation:slideIn .26s cubic-bezier(.22,1,.36,1) both;box-shadow:-30px 0 80px -40px #000;
 }
 .drawerHead{display:flex;align-items:center;gap:10px;padding:16px 18px 12px;border-bottom:1px solid var(--line)}
-.drawerHead h2{margin:0;font-size:15px;letter-spacing:.01em;font-weight:650}
+.drawerHead h2{margin:0;font-size:15px;letter-spacing:0.02em;font-weight:650}
 .drawerHead .x{margin-left:auto}
 .drawerBody{flex:1;overflow-y:auto;padding:16px 18px 24px}
 .drawerBody::-webkit-scrollbar{width:8px}
@@ -906,11 +909,11 @@ input.fieldErr, select.fieldErr{border-color:rgba(var(--badrgb),.65)!important;b
 .drawerFoot{display:flex;gap:9px;align-items:center;padding:12px 18px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--drawerFoot)}
 .drawerFoot .btn{flex:1;justify-content:center}
 .sec{margin-bottom:22px}
-.sec>h3{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin:0 0 10px;font-weight:650}
+.sec>h3{font-size:10.5px;letter-spacing:0.02em;text-transform:none;color:var(--dim);margin:0 0 10px;font-weight:650}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:5px;background:rgba(var(--w),.04);border:1px solid var(--line);border-radius:12px;padding:4px}
 .seg button{
   appearance:none;border:0;background:transparent;color:var(--muted);font-size:12px;font-weight:550;
-  padding:8px 8px;border-radius:9px;cursor:pointer;transition:.15s;line-height:1.25;
+  padding:8px 8px;border-radius:9px;cursor:pointer;transition:background-color .16s cubic-bezier(.22,1,.36,1),border-color .16s cubic-bezier(.22,1,.36,1),color .16s cubic-bezier(.22,1,.36,1),opacity .16s cubic-bezier(.22,1,.36,1),transform .16s cubic-bezier(.22,1,.36,1);line-height:1.25;
 }
 .seg button:hover{color:var(--text)}
 .seg button.on{background:rgba(var(--w),.1);color:var(--text);box-shadow:0 1px 0 rgba(var(--w),.06) inset}
@@ -935,16 +938,16 @@ input.fieldErr, select.fieldErr{border-color:rgba(var(--badrgb),.65)!important;b
    aktif kart krem zemin + solda pirinç çubuk + sağda › oku. */
 .modeBtn{display:flex;align-items:center;gap:11px;padding:11px 14px;border-radius:14px;
   background:transparent;border:1px solid transparent;color:var(--muted);
-  font:inherit;text-align:left;cursor:pointer;transition:.18s;flex:1 1 calc(33.333% - 8px);min-width:0;position:relative}
+  font:inherit;text-align:left;cursor:pointer;transition:background-color .18s cubic-bezier(.22,1,.36,1),border-color .18s,color .18s,opacity .18s,transform .18s;flex:1 1 calc(33.333% - 8px);min-width:0;position:relative}
 .modeBtn:hover{border-color:rgba(var(--w),.10);background:rgba(var(--w),.045);color:var(--text);transform:translateX(2px)}
 .modeBtn:focus-visible{outline:2px solid rgba(var(--accrgb),.65);outline-offset:2px}
 .modeBtn .mIco{flex:0 0 auto;width:36px;height:36px;display:grid;place-items:center;border-radius:11px;
-  color:var(--dim);background:rgba(var(--w),.05);border:1px solid rgba(var(--w),.08);transition:.18s}
+  color:var(--dim);background:rgba(var(--w),.05);border:1px solid rgba(var(--w),.08);transition:background-color .18s cubic-bezier(.22,1,.36,1),border-color .18s,color .18s,opacity .18s,transform .18s}
 .modeBtn .mIco svg{width:19px;height:19px}
 .modeBtn .mTxt{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
-.modeBtn .mTxt b{font-size:13.5px;font-weight:650;letter-spacing:.005em;color:var(--text);line-height:1.2}
+.modeBtn .mTxt b{font-size:13.5px;font-weight:650;letter-spacing:0.02em;color:var(--text);line-height:1.2}
 .modeBtn .mTxt i{font-style:normal;font-size:11px;color:var(--dim);line-height:1.4}
-.modeBtn::after{content:"\203A";position:absolute;right:12px;top:50%;transform:translate(3px,-50%);font-size:16px;line-height:1;color:var(--dim);opacity:0;transition:.18s}
+.modeBtn::after{content:"\203A";position:absolute;right:12px;top:50%;transform:translate(3px,-50%);font-size:16px;line-height:1;color:var(--dim);opacity:0;transition:background-color .18s cubic-bezier(.22,1,.36,1),border-color .18s,color .18s,opacity .18s,transform .18s}
 .modeBtn:hover::after{opacity:.55;transform:translate(0,-50%)}
 .modeBtn.on{border-color:rgba(138,90,43,.26);background:linear-gradient(180deg,#fffefa,#fdf8ee);
   box-shadow:0 10px 22px -14px rgba(60,44,26,.42), 0 1px 0 rgba(var(--w),.06) inset;color:var(--text)}
@@ -993,10 +996,10 @@ input.fieldErr, select.fieldErr{border-color:rgba(var(--badrgb),.65)!important;b
   border:1px solid rgba(243,169,68,.25);border-radius:9px;padding:8px 10px}
 
 .field{display:block;margin:10px 0}
-.field>span{display:block;font-size:11.5px;color:var(--muted);margin-bottom:5px;letter-spacing:.01em}
+.field>span{display:block;font-size:11.5px;color:var(--muted);margin-bottom:5px;letter-spacing:0.02em}
 input[type=text],input[type=password],input[type=number],textarea,select{
   width:100%;background:rgba(var(--w),.045);border:1px solid var(--line);border-radius:10px;
-  color:var(--text);font:inherit;font-size:12.5px;padding:9px 11px;outline:0;transition:.15s;
+  color:var(--text);font:inherit;font-size:12.5px;padding:9px 11px;outline:0;transition:background-color .16s cubic-bezier(.22,1,.36,1),border-color .16s cubic-bezier(.22,1,.36,1),color .16s cubic-bezier(.22,1,.36,1),opacity .16s cubic-bezier(.22,1,.36,1),transform .16s cubic-bezier(.22,1,.36,1);
 }
 input:focus,select:focus{border-color:rgba(var(--accrgb),.45);background:rgba(var(--w),.06)}
 input::placeholder,textarea::placeholder{color:var(--placeholder)}
@@ -1015,7 +1018,7 @@ select optgroup{background:var(--panelSolid);color:var(--muted)}
 .keyrow{border:1px solid var(--line);border-radius:12px;padding:10px 11px;background:rgba(var(--w),.02)}
 .keyrow .kh{display:flex;align-items:center;gap:8px;margin-bottom:7px}
 .keyrow .kh b{font-size:12px;font-weight:600}
-.keyrow .kh .badge{font-size:9.5px;color:var(--dim);border:1px solid var(--line);padding:2px 6px;border-radius:5px;letter-spacing:.05em;text-transform:uppercase}
+.keyrow .kh .badge{font-size:9.5px;color:var(--dim);border:1px solid var(--line);padding:2px 6px;border-radius:5px;letter-spacing:0.02em;text-transform:none}
 /* Kol 125 · Roller: rozet artık yazdıkça değişiyor + alanların yazılabilir olduğu belli olsun */
 .keyrow .kh .badge.chair{margin-left:auto;color:#8a5a1e;border-color:rgba(200,150,70,.55);background:rgba(240,200,120,.18);font-weight:700}
 :root[data-palette="night"] .keyrow .kh .badge.chair{color:#f0c878}
@@ -1044,7 +1047,7 @@ select optgroup{background:var(--panelSolid);color:var(--muted)}
 .prow .pinfo{min-width:0}
 .prow .pname{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;margin-bottom:2px}
 .prow .pname .sw{width:7px;height:7px;border-radius:50%;background:var(--sp);box-shadow:0 0 8px color-mix(in srgb,var(--sp) 60%,transparent)}
-.prow .prole{font-size:10.5px;color:var(--dim);letter-spacing:.03em;text-transform:uppercase;margin-bottom:6px}
+.prow .prole{font-size:10.5px;color:var(--dim);letter-spacing:0.02em;text-transform:none;margin-bottom:6px}
 .prow input[type=text]{font-size:11.5px;padding:7px 9px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 .prow.off{opacity:.55}
 .speedRow{display:flex;align-items:center;gap:8px}
@@ -1057,7 +1060,7 @@ select optgroup{background:var(--panelSolid);color:var(--muted)}
 .gwGrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .gw{
   appearance:none;text-align:left;cursor:pointer;border:1px solid var(--line);border-radius:11px;
-  background:rgba(var(--w),.03);padding:8px 10px;color:var(--muted);transition:.15s;display:flex;flex-direction:column;gap:2px;
+  background:rgba(var(--w),.03);padding:8px 10px;color:var(--muted);transition:background-color .16s cubic-bezier(.22,1,.36,1),border-color .16s cubic-bezier(.22,1,.36,1),color .16s cubic-bezier(.22,1,.36,1),opacity .16s cubic-bezier(.22,1,.36,1),transform .16s cubic-bezier(.22,1,.36,1);display:flex;flex-direction:column;gap:2px;
 }
 .gw b{font-size:12px;color:var(--text);font-weight:600}
 .gw span{font-size:10px;color:var(--dim);line-height:1.3}
@@ -1086,7 +1089,7 @@ select optgroup{background:var(--panelSolid);color:var(--muted)}
   position:fixed;z-index:60;left:50%;top:50%;transform:translate(-50%,-50%);
   width:min(680px,calc(100% - 28px));max-height:min(84dvh,760px);display:flex;flex-direction:column;
   background:var(--drawer);border:1px solid var(--line2);border-radius:20px;overflow:hidden;
-  box-shadow:0 40px 120px -40px #000;animation:pop .22s cubic-bezier(.2,.7,.3,1) both;
+  box-shadow:0 40px 120px -40px #000;animation:pop .22s cubic-bezier(.22,1,.36,1) both;
 }
 .modalHead{display:flex;align-items:center;padding:15px 18px;border-bottom:1px solid var(--line)}
 .modalHead h2{margin:0;font-size:15px;font-weight:650}
@@ -1100,19 +1103,21 @@ select optgroup{background:var(--panelSolid);color:var(--muted)}
 .modalBody code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;background:rgba(var(--w),.07);padding:1px 5px;border-radius:5px}
 .callout{border:1px solid rgba(var(--accrgb),.22);background:rgba(var(--accrgb),.06);border-radius:12px;padding:11px 13px;margin:10px 0}
 .callout p{margin:0;color:var(--acc3);font-size:12.5px}
-.badge2{display:inline-block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);border:1px solid var(--line);border-radius:5px;padding:2px 6px;vertical-align:middle;margin-left:6px}
+.badge2{display:inline-block;font-size:10px;letter-spacing:0.02em;text-transform:none;color:var(--dim);border:1px solid var(--line);border-radius:5px;padding:2px 6px;vertical-align:middle;margin-left:6px}
 
 /* ---------------- Toasts ---------------- */
 #toasts{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:70;display:flex;flex-direction:column;gap:8px;align-items:center;width:min(520px,calc(100% - 30px));pointer-events:none}
 .toast{
   pointer-events:auto;background:var(--toastBg);border:1px solid var(--line2);color:var(--text);
   font-size:12.5px;padding:9px 14px;border-radius:11px;box-shadow:0 18px 50px -20px #000;
-  animation:toastIn .25s cubic-bezier(.2,.7,.3,1) both;max-width:100%;
+  animation:toastIn .25s cubic-bezier(.22,1,.36,1) both;max-width:100%;
 }
 .toast.err{border-color:rgba(var(--badrgb),.35);background:var(--toastErrBg);color:var(--badInk)}
 .toast.ok{border-color:rgba(var(--okrgb),.3);background:var(--toastOkBg);color:var(--okInk)}
 
 /* ---------------- Animations ---------------- */
+/* KOL 157 · unslop hareket geçişi: bütün arayüz TEK yumuşama eğrisi kullanır.
+   Göz aynı hissi tanır; her öğe kendi eğrisiyle zıplamaz. */
 @keyframes rise{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 @keyframes slideIn{from{transform:translateX(28px);opacity:0}to{transform:none;opacity:1}}
@@ -1171,7 +1176,7 @@ select optgroup{background:var(--panelSolid);color:var(--muted)}
   .topactions{order:3;flex:0 1 auto;justify-content:center;gap:7px}
   #settingsBtn{order:4;margin-left:0}
   .topmid{display:none}
-  .brandtext span{display:block;font-size:10px;letter-spacing:.01em}
+  .brandtext span{display:block;font-size:10px;letter-spacing:0.02em}
   .brand{padding:0;gap:10px}
   .brand .logo{width:32px;height:32px}
   .brandtext b{font-size:22px}
@@ -1225,13 +1230,13 @@ select optgroup{background:var(--panelSolid);color:var(--muted)}
 .ajanSetup{margin:0 0 18px;padding:16px 16px 14px;border:1px solid var(--line);border-radius:var(--radius);
   background:linear-gradient(180deg,rgba(var(--accrgb),.05),rgba(var(--w),.022))}
 .ajanSetupHead{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;justify-content:space-between;margin-bottom:12px}
-.ajanSetupHead b{font-size:12.5px;letter-spacing:.09em;color:var(--acc)}
+.ajanSetupHead b{font-size:12.5px;letter-spacing:0.02em;color:var(--acc)}
 .ajanSetupHead span{color:var(--dim);font-size:12.5px;margin-left:6px}
 .ajanTpl{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .ajanTpl>span{font-size:11.5px;color:var(--dim);margin-right:2px}
 .flowRow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}
 .flowBtn{display:flex;flex-direction:column;gap:2px;align-items:flex-start;padding:8px 12px;border-radius:11px;
-  border:1px solid var(--line);background:rgba(var(--w),.03);color:var(--muted);cursor:pointer;font:inherit;transition:.15s}
+  border:1px solid var(--line);background:rgba(var(--w),.03);color:var(--muted);cursor:pointer;font:inherit;transition:background-color .16s cubic-bezier(.22,1,.36,1),border-color .16s cubic-bezier(.22,1,.36,1),color .16s cubic-bezier(.22,1,.36,1),opacity .16s cubic-bezier(.22,1,.36,1),transform .16s cubic-bezier(.22,1,.36,1)}
 .flowBtn:hover{border-color:var(--line2);color:var(--text)}
 .flowBtn b{font-size:12.5px;font-weight:600}
 .flowBtn i{font-style:normal;font-size:10.5px;color:var(--dim)}
@@ -1253,20 +1258,20 @@ select optgroup{background:var(--panelSolid);color:var(--muted)}
   background:rgba(var(--accrgb),.14);color:var(--acc);border:1px solid rgba(var(--accrgb),.3)}
 .ajanId{display:flex;flex-direction:column;min-width:0;line-height:1.15}
 .ajanNm{font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ajanSrv{font-style:normal;font-size:9.5px;letter-spacing:.02em;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ajanSrv{font-style:normal;font-size:9.5px;letter-spacing:0.02em;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 :root[data-palette="paper"] .ajanSrv{color:#6b6355}
 .kadroBtn{flex:0 0 auto;margin-left:auto;font:inherit;font-size:10.5px;line-height:1;color:var(--muted);
   background:rgba(var(--w),.04);border:1px solid var(--line);border-radius:7px;padding:4px 7px;cursor:pointer;white-space:nowrap}
 .kadroBtn:hover{color:var(--text);border-color:var(--line2);background:rgba(var(--w),.09)}
 .kadroBtn.on{color:var(--okInk);border-color:rgba(var(--okrgb),.45);background:rgba(var(--okrgb),.1)}
 .kadroBox{margin-top:12px;border:1px solid var(--line2);border-radius:12px;padding:11px 12px;background:rgba(var(--w),.03)}
-.kadroTitle{font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
+.kadroTitle{font-size:10.5px;letter-spacing:0.02em;text-transform:none;color:var(--dim);margin-bottom:8px}
 .kadroTitle b{color:var(--text);letter-spacing:0;text-transform:none;font-size:12px}
 .kadroTop{display:flex;gap:7px;align-items:center}
 .kadroTop input{flex:1 1 auto;min-width:0;font-size:12px;padding:7px 9px}
 .kadroList{max-height:340px;overflow:auto;display:flex;flex-direction:column;gap:5px;margin-top:8px;
   overscroll-behavior:contain;scrollbar-width:thin}
-.kadroHead{font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin:5px 1px 1px;font-weight:600}
+.kadroHead{font-size:9.5px;letter-spacing:0.02em;text-transform:none;color:var(--dim);margin:5px 1px 1px;font-weight:600}
 .kadroItem{text-align:left;font:inherit;color:var(--text);background:rgba(var(--w),.025);border:1px solid var(--line);
   border-radius:9px;padding:7px 9px;cursor:pointer;display:block;width:100%}
 .kadroItem:hover{border-color:rgba(var(--okrgb),.45);background:rgba(var(--okrgb),.06)}
@@ -1274,7 +1279,7 @@ select optgroup{background:var(--panelSolid);color:var(--muted)}
 .kadroItem span{display:block;font-size:11px;color:var(--muted);line-height:1.45;margin-top:2px}
 .kadroItem,.kadroList{min-width:0}
 .kadroItem em{display:block;font-style:normal;font-size:10.5px;color:var(--dim);line-height:1.4;margin-top:3px}
-.kadroTag{display:inline-block;font-style:normal;font-size:9px;font-weight:500;letter-spacing:.04em;color:var(--dim);
+.kadroTag{display:inline-block;font-style:normal;font-size:9px;font-weight:500;letter-spacing:0.02em;color:var(--dim);
   border:1px solid var(--line);border-radius:5px;padding:1px 5px;margin-left:6px;vertical-align:1px;white-space:nowrap;
   max-width:9em;overflow:hidden;text-overflow:ellipsis}
 .kadroMore,.kadroEmpty{font-size:10.5px;color:var(--dim);line-height:1.45;padding:3px 2px}
@@ -1283,7 +1288,7 @@ select optgroup{background:var(--panelSolid);color:var(--muted)}
 .ajanRole{flex:1 1 auto;min-width:0;background:transparent;border:0;border-bottom:1px dashed var(--line);
   color:var(--dim);font:inherit;font-size:11.5px;padding:1px 2px;text-align:right}
 .ajanRole:focus{outline:none;color:var(--text);border-bottom-color:var(--acc)}
-.ajanLbl{display:flex;flex-direction:column;gap:3px;font-size:10px;letter-spacing:.06em;color:var(--dim);text-transform:uppercase}
+.ajanLbl{display:flex;flex-direction:column;gap:3px;font-size:10px;letter-spacing:0.02em;color:var(--dim);text-transform:none}
 .ajanIn{width:100%;box-sizing:border-box;resize:vertical;background:var(--field);border:1px solid var(--line);
   border-radius:8px;color:var(--text);font:inherit;font-size:12.5px;line-height:1.45;padding:6px 7px}
 .ajanIn:focus{outline:none;border-color:rgba(var(--accrgb),.55);background:var(--fieldFocus)}
@@ -1306,19 +1311,19 @@ select optgroup{background:var(--panelSolid);color:var(--muted)}
 
 .ajanTaskLine{margin:2px 0 7px;padding:5px 8px;border-left:2px solid rgba(var(--accrgb),.45);
   background:rgba(var(--accrgb),.05);border-radius:0 7px 7px 0;font-size:11.5px;color:var(--muted);line-height:1.45}
-.ajanTaskLine b{color:var(--acc);font-weight:600;margin-right:5px;letter-spacing:.05em;font-size:10px;text-transform:uppercase}
+.ajanTaskLine b{color:var(--acc);font-weight:600;margin-right:5px;letter-spacing:0.02em;font-size:10px;text-transform:none}
 
 .handoffCard{margin:8px 0 14px 45px;border:1px solid var(--line);border-left:2px solid var(--sp,var(--acc));
   border-radius:11px;background:rgba(var(--w),.025);padding:9px 11px;font-size:12px}
 .handoffCard .pkHead{display:flex;gap:8px;align-items:center;margin-bottom:6px;flex-wrap:wrap}
 .handoffCard .pkNo{width:16px;height:16px;border-radius:50%;display:grid;place-items:center;font-size:10px;
   background:rgba(var(--w),.08);color:var(--muted)}
-.handoffCard .pkTitle{font-size:9.5px;letter-spacing:.1em;color:var(--dim)}
+.handoffCard .pkTitle{font-size:9.5px;letter-spacing:0.02em;color:var(--dim)}
 .handoffCard .pkFrom{font-size:11.5px;color:var(--text);font-weight:600}
 .handoffCard .pkNext{margin-left:auto;font-size:10.5px;color:var(--acc);border:1px solid rgba(var(--accrgb),.3);
   border-radius:20px;padding:1px 8px}
 .handoffCard .pkRow{display:grid;grid-template-columns:74px minmax(0,1fr);gap:8px;padding:3px 0;align-items:start}
-.handoffCard .pkK{font-size:9.5px;letter-spacing:.06em;color:var(--dim);padding-top:1px}
+.handoffCard .pkK{font-size:9.5px;letter-spacing:0.02em;color:var(--dim);padding-top:1px}
 .handoffCard .pkV{color:var(--muted);white-space:pre-wrap;line-height:1.5}
 .handoffCard .pkWarn{margin-top:6px;font-size:11px;color:var(--warnInk)}
 @media (max-width:620px){
@@ -1330,9 +1335,9 @@ select optgroup{background:var(--panelSolid);color:var(--muted)}
 /* ================= GÖRSEL ================= */
 .imgRow{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:0 0 12px;padding:8px 10px;
   border:1px solid var(--line);border-radius:11px;background:var(--sunken2)}
-.imgRowLbl{font-size:10.5px;letter-spacing:.07em;color:var(--dim);text-transform:uppercase;margin-right:2px}
+.imgRowLbl{font-size:10.5px;letter-spacing:0.02em;color:var(--dim);text-transform:none;margin-right:2px}
 .imgEngBtn{display:flex;flex-direction:column;gap:1px;align-items:flex-start;padding:5px 10px;border-radius:9px;
-  border:1px solid var(--line);background:rgba(var(--w),.03);color:var(--muted);cursor:pointer;font:inherit;transition:.15s}
+  border:1px solid var(--line);background:rgba(var(--w),.03);color:var(--muted);cursor:pointer;font:inherit;transition:background-color .16s cubic-bezier(.22,1,.36,1),border-color .16s cubic-bezier(.22,1,.36,1),color .16s cubic-bezier(.22,1,.36,1),opacity .16s cubic-bezier(.22,1,.36,1),transform .16s cubic-bezier(.22,1,.36,1)}
 .imgEngBtn:hover{border-color:var(--line2);color:var(--text)}
 .imgEngBtn b{font-size:12px;font-weight:600}
 .imgEngBtn i{font-style:normal;font-size:10px;color:var(--dim)}
@@ -1365,12 +1370,12 @@ select optgroup{background:var(--panelSolid);color:var(--muted)}
 .imgCard .imgHead{display:flex;gap:8px;align-items:center;padding:7px 11px;border-bottom:1px solid var(--line);
   font-size:11.5px;color:var(--muted);background:rgba(var(--w),.03)}
 .imgCard .imgHead b{font-weight:600;color:var(--text)}
-.imgCard .imgEng{margin-left:auto;font-size:10px;letter-spacing:.05em;color:var(--dim);
+.imgCard .imgEng{margin-left:auto;font-size:10px;letter-spacing:0.02em;color:var(--dim);
   border:1px solid var(--line);border-radius:20px;padding:1px 8px}
 .imgCard img{display:block;width:100%;max-width:760px;height:auto;max-height:70vh;object-fit:contain;
   margin:0 auto;background:var(--bg)}   /* Kol 147: 9:16 gibi dikey görseller ekranı kaplamasın */
 /* oran seçilince kartın üstünde küçük etiket */
-.imgCard .imgRatio{font-size:10px;letter-spacing:.05em;color:var(--dim);border:1px solid var(--line2);border-radius:6px;padding:1px 5px}
+.imgCard .imgRatio{font-size:10px;letter-spacing:0.02em;color:var(--dim);border:1px solid var(--line2);border-radius:6px;padding:1px 5px}
 .imgCard figcaption{padding:8px 11px;font-size:11px;color:var(--dim);line-height:1.45;border-top:1px solid var(--line)}
 .imgCard figcaption b{color:var(--muted);font-weight:600}
 /* Kol 147: istemin nereden geldiğini söyleyen satır (ajansız çizimde) */
@@ -1418,7 +1423,7 @@ select optgroup{background:var(--panelSolid);color:var(--muted)}
 }
 :root[data-palette="night"] .brandtext span{color:#bda27a}
 :root[data-palette="paper"] .brandtext b{font-family:var(--serif);font-weight:600;letter-spacing:-.01em}
-:root[data-palette="paper"] .brandtext span{font-family:var(--mono);font-style:italic;letter-spacing:.01em}
+:root[data-palette="paper"] .brandtext span{font-family:var(--mono);font-style:italic;letter-spacing:0.02em}
 
 /* Ayarlar artık .topactions'tan ayrı bir öğe (mobilde iki satır için):
    masaüstünde görsel sıra ve boşluk değişmesin */
@@ -1534,7 +1539,7 @@ body,.topbar,.dock,.drawer,.composer,.modeBtn,.btn,.pill,.topicCard{
    ============================================================ */
 .catBar{
   display:flex;align-items:center;gap:8px;margin:16px 0 6px;
-  font-size:10.5px;letter-spacing:.10em;text-transform:uppercase;color:var(--dim);font-weight:600;
+  font-size:10.5px;letter-spacing:0.02em;text-transform:none;color:var(--dim);font-weight:600;
 }
 .catBar::after{content:"";flex:1 1 auto;height:1px;background:var(--line)}
 .catBar:first-child{margin-top:2px}
@@ -1598,7 +1603,7 @@ body,.topbar,.dock,.drawer,.composer,.modeBtn,.btn,.pill,.topicCard{
   border:1px solid rgba(var(--w),.18);border-radius:10px;background:rgba(var(--w),.03);color:var(--dim)}
 .pickSearchWrap input{flex:1;border:0;background:transparent;font:inherit;font-size:13px;color:inherit;outline:none}
 .pickList{overflow:auto;padding:0 8px 12px;overscroll-behavior:contain}
-.pickGrup{font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;
+.pickGrup{font-size:10.5px;font-weight:700;letter-spacing:0.02em;text-transform:none;
   color:var(--dim);padding:12px 10px 6px}
 .pickRow{display:flex;align-items:center;gap:9px;width:100%;text-align:left;
   padding:10px 11px;border:1px solid transparent;border-radius:10px;background:transparent;
@@ -1608,7 +1613,7 @@ body,.topbar,.dock,.drawer,.composer,.modeBtn,.btn,.pill,.topicCard{
 .prMain{display:flex;flex-direction:column;min-width:0;flex:1}
 .prMain b{font-size:13.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .prMain i{font-size:11px;font-style:normal;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.prBadge{flex:0 0 auto;font-size:10px;letter-spacing:.04em;text-transform:uppercase;
+.prBadge{flex:0 0 auto;font-size:10px;letter-spacing:0.02em;text-transform:none;
   color:#2f7a52;background:rgba(61,220,151,.16);border:1px solid rgba(61,220,151,.42);
   padding:2px 7px;border-radius:999px}
 :root[data-palette="night"] .prBadge{color:#7de3b0}
@@ -1622,7 +1627,7 @@ body.pickOpen{overflow:hidden}
 .autoRow{margin:0 0 12px;padding:10px 12px;border:1px solid rgba(var(--accrgb),.26);border-radius:12px;
   background:linear-gradient(180deg,rgba(var(--accrgb),.055),rgba(var(--accrgb),.018))}
 .autoHead{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;margin-bottom:7px}
-.autoHead b{font-size:12px;letter-spacing:.05em;color:var(--acc)}
+.autoHead b{font-size:12px;letter-spacing:0.02em;color:var(--acc)}
 .autoHead span{font-size:11.5px;color:var(--muted)}
 .autoIn{display:flex;gap:7px;align-items:stretch}
 .autoIn .autoKaynak{flex:1;min-width:0;display:flex;align-items:center;min-height:38px;padding:8px 11px;
@@ -1637,7 +1642,7 @@ body.pickOpen{overflow:hidden}
 .autoHint{margin:7px 0 0;font-size:11px;line-height:1.5;color:var(--dim)}
 .autoSummary{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:8px 0 0;padding:7px 9px;
   border:1px solid rgba(var(--accrgb),.3);border-radius:10px;background:rgba(var(--accrgb),.07);font-size:11.5px;color:var(--muted)}
-.autoSummary b{color:var(--acc);font-size:11.5px;letter-spacing:.03em}
+.autoSummary b{color:var(--acc);font-size:11.5px;letter-spacing:0.02em}
 .autoSummary .autoEngine{color:var(--dim)}
 .autoSummary .mini{margin-left:auto}
 @media (max-width:560px){
@@ -1957,8 +1962,8 @@ body.pickOpen{overflow:hidden}
 
   /* ---- sözlük: Türkçe → İngilizce ---- */
   const EN = {
-    '✨ Tek cümle yeter': '✨ One sentence is enough',
-    '✨ Dağıt': '✨ Assign',
+    'Tek cümle yeter': 'One sentence is enough',
+    'Dağıt': 'Assign',
     'Dağıtıldı': 'Assigned',
     /* üst şerit */
     'yapay zekâlar aynı masada': 'many AI minds, one table',
@@ -2239,16 +2244,16 @@ body.pickOpen{overflow:hidden}
     'Masa hazır': 'Table ready',
     'masanın sahibi': 'table owner',
     'MASANIN SAHİBİ': 'TABLE OWNER',
-    'MODERATÖR · BAŞKAN': 'MODERATOR · CHAIR',
-    'MODERATÖR': 'MODERATOR',
-    'ANALİST': 'ANALYST',
-    'ELEŞTİRMEN': 'CRITIC',
-    'MÜHENDİS': 'ENGINEER',
-    'ARAŞTIRMACI': 'RESEARCHER',
-    'DANIŞMAN': 'ADVISOR',
-    'SAVUNAN': 'DEFENDER',
-    'İTİRAZ EDEN': 'OBJECTOR',
-    'HAKEM': 'JUDGE',
+    'Moderatör · Başkan': 'Moderator · Chair',
+    'Moderatör': 'MODERATOR',
+    'Analist': 'ANALYST',
+    'Eleştirmen': 'CRITIC',
+    'Mühendis': 'ENGINEER',
+    'Araştırmacı': 'RESEARCHER',
+    'Danışman': 'ADVISOR',
+    'Savunan': 'DEFENDER',
+    'İtiraz eden': 'OBJECTOR',
+    'Hakem': 'JUDGE',
     'başkan': 'chair',
     'moderatör': 'moderator',
     'analist': 'analyst',
@@ -2279,8 +2284,8 @@ body.pickOpen{overflow:hidden}
 
   /* Dinamik metinler için desenler (sayı/isim gömülü olanlar) */
   const EN_PATTERNS = [
-    [/^(.+?) · (MODERATÖR|ANALİST|ELEŞTİRMEN|MÜHENDİS|ARAŞTIRMACI|DANIŞMAN|BAŞKAN|SAVUNAN|İTİRAZ EDEN|HAKEM)$/,
-      (m, n, r) => n + ' · ' + ({ 'MODERATÖR': 'MODERATOR', 'ANALİST': 'ANALYST', 'ELEŞTİRMEN': 'CRITIC', 'MÜHENDİS': 'ENGINEER', 'ARAŞTIRMACI': 'RESEARCHER', 'DANIŞMAN': 'ADVISOR', 'BAŞKAN': 'CHAIR', 'SAVUNAN': 'DEFENDER', 'İTİRAZ EDEN': 'OBJECTOR', 'HAKEM': 'JUDGE' }[r])],
+    [/^(.+?) · (Moderatör|Analist|Eleştirmen|Mühendis|Araştırmacı|Danışman|Başkan|Savunan|İtiraz eden|Hakem)$/,
+      (m, n, r) => n + ' · ' + ({ 'Moderatör': 'MODERATOR', 'Analist': 'ANALYST', 'Eleştirmen': 'CRITIC', 'Mühendis': 'ENGINEER', 'Araştırmacı': 'RESEARCHER', 'Danışman': 'ADVISOR', 'Başkan': 'CHAIR', 'Savunan': 'DEFENDER', 'İtiraz eden': 'OBJECTOR', 'Hakem': 'JUDGE' }[r])],
     [/^(.+) Masa temizlendi\.$/, (m, pre) => translate(pre) + ' Table cleared.'],
     [/^Bugün · (\d\d:\d\d) · (.+?) · (\d+) mesaj$/, (m, t, mode, n) => 'Today · ' + t + ' · ' + ({ 'Konsey': 'Council', 'Ayna': 'Mirror', 'Ajanlar': 'Agents', 'TekeTek': 'OneOnOne' }[mode] || mode) + ' · ' + n + ' messages'],
     [/^(\d+) sandalye bu bağlantının modelleriyle dolduruldu\.$/, '$1 seats filled with this connection’s models.'],
@@ -2315,7 +2320,7 @@ body.pickOpen{overflow:hidden}
   ];
 
   /* .md = model/kullanıcı metni (çevrilmez). .bubble'ın kendisi korunmaz:
-     içindeki rol rozeti (MODERATÖR vb.) arayüz yazısıdır, çevrilir. */
+     içindeki rol rozeti (Moderatör vb.) arayüz yazısıdır, çevrilir. */
   const SKIP = '.md, #input, textarea, .hpTopic, .topicText, script, style, pre, code, [data-i18n-self]';
 
   function lang() {
@@ -2473,11 +2478,11 @@ body.pickOpen{overflow:hidden}
     "Gündem türleri": "Agenda types",
     "Konuşma üslubu": "Conversation tone",
     "Grok · MÜHENDİS": "Grok · ENGINEER",
-    "Gemini · ANALİST": "Gemini · ANALYST",
+    "Gemini · Analist": "Gemini · Analyst",
     "İnternetten bilgi": "Web search",
     "Roller ve görevler": "Roles and tasks",
-    "ChatGPT · MODERATÖR": "ChatGPT · MODERATOR",
-    "Claude · ELEŞTİRMEN": "Claude · CRITIC",
+    "ChatGPT · Moderatör": "ChatGPT · Moderator",
+    "Claude · Eleştirmen": "Claude · Critic",
     "Kısa — birkaç madde": "Brief — a few points",
     "Masa nasıl çalışır?": "How does the table work?",
     "Verin nereye gidiyor?": "Where does your data go?",
@@ -2536,7 +2541,7 @@ body.pickOpen{overflow:hidden}
     "Bir tur daha ile aynı konuyu derinleştir; Özet çıkar ile başkan kararı tek sayfaya indirir.": "One more round deepens the same topic; Summarize reduces the chair’s decision to a single page.",
     "Dışa aktarılan dosyada her cevabın künyesi vardır: tur · saat · model (yedekse hangi model).": "Every answer in the exported file carries a credit line: round · time · model (which backup model if any).",
     "Özel adres — kendi LiteLLM/Cloudflare AI Gateway kurulumun ya da başka OpenAI uyumlu servis.": "Custom address — your own LiteLLM / Cloudflare AI Gateway setup or another OpenAI-compatible service.",
-    "Başkan — özeti ve kapanışı o yazarChatGPT · MODERATÖRGemini · ANALİSTClaude · ELEŞTİRMENGrok · MÜHENDİS": "Chair — writes the summary and the closing",
+    "Başkan — özeti ve kapanışı o yazarChatGPT · ModeratörGemini · AnalistClaude · EleştirmenGrok · Mühendis": "Chair — writes the summary and the closing",
     "Bir konuşmacı başkasının cevabını kopyalarsa masaya alınmaz; “kopyasıydı” notu düşer, söz sıradakine geçer.": "If a speaker copies someone else’s answer it is not accepted; a “duplicate” note is dropped and the turn moves on.",
     "Her sandalyenin rol etiketini ve tek cümlelik görevini değiştirebilirsin. Boş bırakılan alan varsayılana döner.": "You can change each seat’s role label and its one-sentence task. Empty fields fall back to the default.",
 
@@ -2588,15 +2593,15 @@ body.pickOpen{overflow:hidden}
     "Bu bağlantı için örnek model kimliklerini doldur": "Fill sample model ids for this connection",
     "Rolleri varsayılana döndür": "Reset roles to default",
     "Kapalıyken anahtarlar dosyaya hiç yazılmaz. Açarsan dosya açık metin anahtar taşır; kimseyle paylaşma, güvenli yerde tut.": "When off, keys are never written to the file. Turn it on and the file carries keys in plain text; do not share it, keep it somewhere safe.",
-    "⬇ Yedeği indir (.json)": "⬇ Download backup (.json)",
-    "⬆ Yedekten yükle": "⬆ Load from backup",
+    "Yedeği indir (.json)": "Download backup (.json)",
+    "Yedekten yükle": "Load from backup",
     "DivanAI · kullanım": "DivanAI · how to use",
     "Yapay zekâları tek masada tartıştıran araç": "A tool that makes AI minds debate at one table",
     "Bursa'da kahve dükkânı açmak": "Opening a coffee shop in Bursa",
     "Maaşlı iş mi, kendi işim mi?": "Salaried job or my own business?",
     "Kafede wifi şifresi verilsin mi?": "Should the café hand out its wifi password?",
     "İndirim mi, kampanya mı?": "Discount or campaign?",
-    "BAŞKAN": "CHAIR",
+    "Başkan": "Chair",
     "ÖZET · YEREL": "SUMMARY · LOCAL",
     "ÖZET": "SUMMARY",
     "Kapat ✕": "Close ✕",
@@ -2775,12 +2780,12 @@ body.pickOpen{overflow:hidden}
     "Masa türünü üstteki Konsey / Ayna / Ajanlar / TekeTek düğmelerinden seçersin; konuşma sırasında da değiştirebilirsin (masa temizlenir, önce onay ister).": "You choose the table type with the Council / Panel / Mirror / Agents / OneOnOne buttons at the top; you can switch mid-conversation too (the table is cleared, with a confirmation first).",
     "Dosya ekle: yazı alanının solundaki ataç düğmesiyle görsel, PDF, Word, Excel, PowerPoint ya da metin dosyası ekleyebilirsin (panodan Ctrl+V ile yapıştırmak da olur). Dosya her modda o soruyla birlikte sandalyelere gider; modeller belgeyi okur, görseli görür. Görsel okuyamayan bir bağlantı seçtiysen (anahtarsız seçenek gibi) uygulama bunu söyler ve belgedeki yazıyla devam eder.": "Attach a file: use the paperclip left of the text box to add an image, PDF, Word, Excel, PowerPoint or text file (you can also paste from the clipboard with Ctrl+V). In every mode the file goes to the seats with that question; the models read the document and see the image. If the connection you picked cannot read images (the keyless option, for example) the app says so and continues with the text in the document.",
     "Panel — sandalyeler aynı anda cevap verir ve birbirini görmez; başkan, özet ve hakem yoktur. Dört görüş alt alta yazılır, kıyaslamayı sen yaparsın. Tarafsız karşılaştırma istediğinde bunu seç.": "Panel — the seats answer at the same time and do not see each other; no chair, no summary, no judge. The four views are written one under the other and the comparison is yours. Pick this when you want a neutral side-by-side.",
-    "🖼 Görsel üret": "🖼 Generate image",
+    "Görsel üret": "Generate image",
     "Bu cevaptan görsel üret": "Generate an image from this answer",
     "Görsel üretilemedi": "Could not generate the image",
     "Yeniden üret": "Regenerate",
     "Yeniden dene": "Try again",
-    "Görsel çizimi atlandı. Metin kısmı hazır; her cevabın başındaki “🖼 Görsel üret” ile istediğin zaman tek tek çizdirebilirsin.": "Image drawing skipped. The text part is ready; use “🖼 Generate image” at the top of any answer to draw them one by one whenever you want.",
+    "Görsel çizimi atlandı. Metin kısmı hazır; her cevabın başındaki “Görsel üret” ile istediğin zaman tek tek çizdirebilirsin.": "Image drawing skipped. The text part is ready; use “Generate image” at the top of any answer to draw them one by one whenever you want.",
   });
 
   /* ---- Kol 117 · Paylaş penceresi + Telefona kur (PWA) ---- */
@@ -3027,19 +3032,19 @@ const SUPPORT = {
 };
 
 const PROVIDERS = {
-  gpt:      { name: 'ChatGPT',  short: 'GPT', color: 'hsl(152 58% 46%)', role: 'moderator',  roleLabel: 'MODERATÖR',  keyName: 'OpenAI' },
-  gemini:   { name: 'Gemini',   short: 'GEM', color: 'hsl(232 78% 58%)', role: 'analyst',    roleLabel: 'ANALİST',    keyName: 'Google AI' },
-  claude:   { name: 'Claude',   short: 'CLA', color: 'hsl(352 62% 52%)', role: 'critic',     roleLabel: 'ELEŞTİRMEN', keyName: 'Anthropic' },
-  grok:     { name: 'Grok',     short: 'GRK', color: 'hsl(288 52% 66%)', role: 'engineer',   roleLabel: 'MÜHENDİS',   keyName: 'xAI' },
-  deepseek: { name: 'DeepSeek', short: 'DSK', color: 'hsl(190 72% 70%)', role: 'researcher', roleLabel: 'ARAŞTIRMACI',keyName: 'DeepSeek' }
+  gpt:      { name: 'ChatGPT',  short: 'GPT', color: 'hsl(152 58% 46%)', role: 'moderator',  roleLabel: 'Moderatör',  keyName: 'OpenAI' },
+  gemini:   { name: 'Gemini',   short: 'GEM', color: 'hsl(232 78% 58%)', role: 'analyst',    roleLabel: 'Analist',    keyName: 'Google AI' },
+  claude:   { name: 'Claude',   short: 'CLA', color: 'hsl(352 62% 52%)', role: 'critic',     roleLabel: 'Eleştirmen', keyName: 'Anthropic' },
+  grok:     { name: 'Grok',     short: 'GRK', color: 'hsl(288 52% 66%)', role: 'engineer',   roleLabel: 'Mühendis',   keyName: 'xAI' },
+  deepseek: { name: 'DeepSeek', short: 'DSK', color: 'hsl(190 72% 70%)', role: 'researcher', roleLabel: 'Araştırmacı',keyName: 'DeepSeek' }
 };
 const PROVIDER_ORDER = ['gpt', 'gemini', 'claude', 'grok', 'deepseek'];
 const ROLES = {
-  moderator:  { label: 'MODERATÖR',  brief: 'masayı yönetir, herkesi konuşturur, tartışmayı toparlar' },
-  analyst:    { label: 'ANALİST',    brief: 'konuyu parçalar, çerçeve kurar, ölçüt ve varsayımları ayırır' },
-  critic:     { label: 'ELEŞTİRMEN', brief: 'zayıf noktaları, riskleri ve boşlukları işaret eder' },
-  engineer:   { label: 'MÜHENDİS',   brief: 'uygulanabilirlik, adımlar, araçlar ve maliyet' },
-  researcher: { label: 'ARAŞTIRMACI',brief: 'veri, örnek, karşılaştırma ve kaynak getirir' }
+  moderator:  { label: 'Moderatör',  brief: 'masayı yönetir, herkesi konuşturur, tartışmayı toparlar' },
+  analyst:    { label: 'Analist',    brief: 'konuyu parçalar, çerçeve kurar, ölçüt ve varsayımları ayırır' },
+  critic:     { label: 'Eleştirmen', brief: 'zayıf noktaları, riskleri ve boşlukları işaret eder' },
+  engineer:   { label: 'Mühendis',   brief: 'uygulanabilirlik, adımlar, araçlar ve maliyet' },
+  researcher: { label: 'Araştırmacı',brief: 'veri, örnek, karşılaştırma ve kaynak getirir' }
 };
 
 /* ---------------- bağlantı türleri (2026) ----------------
@@ -3831,12 +3836,12 @@ const customGoalLine = () => ((state.settings.customGoal || {}).line || '').trim
 /* ---- kendi kendisiyle kapışma: aynı model iki sandalyede ---- */
 const DUEL_SIDES = {
   a: {
-    tag: 'A', roleLabel: 'SAVUNAN', role: 'advocate',
+    tag: 'A', roleLabel: 'Savunan', role: 'advocate',
     brief: 'tezi savunur; kanıt, sayı ve somut örnek getirir',
     task: 'Savunan taraftasın: tezi en güçlü haliyle kur. Karşı tarafın iddialarındaki açığı bul, kendi iddianı sayı ve örnekle destekle.'
   },
   b: {
-    tag: 'B', roleLabel: 'İTİRAZ EDEN', role: 'challenger',
+    tag: 'B', roleLabel: 'İtiraz eden', role: 'challenger',
     brief: 'karşı çıkar; zayıf varsayımı, gizli maliyeti ve açığı arar',
     task: 'İtiraz eden taraftasın: tezin en zayıf varsayımını, gizli maliyetini ve çökeceği durumu göster. Yeni bir açı getir, aynı itirazı tekrarlama.'
   }
@@ -6772,7 +6777,7 @@ function localSummaryText() {
   return lines.join('\n');
 }
 function buildLocalSummary(opts = {}) {
-  const chair = chairPersona() || personas()[0] || { id: 'system', name: 'Masa', short: 'ÖZ', color: '#9aa2b5', roleLabel: 'ÖZET' };
+  const chair = chairPersona() || personas()[0] || { id: 'system', name: 'Masa', short: 'ÖZ', color: '#9aa2b5', roleLabel: 'Özet' };
   const text = localSummaryText();
   // önceki yerel özet varsa kaldır (her basışta kart birikmesin)
   for (const o of state.transcript.filter(m => m.kind === 'summary' && m.local)) {
@@ -6785,7 +6790,7 @@ function buildLocalSummary(opts = {}) {
     ? { name: window.T2 ? window.T2('Yerel özet', 'Local summary') : 'Yerel özet', short: 'YRL' }
     : { name: chair.name, short: chair.short };
   const msg = { id: uid(), ts: nowISO(), kind: 'summary', personaId: chair.id, name: kim.name, short: kim.short, color: chair.color,
-    roleLabel: window.T2 ? window.T2('YALNIZ YEREL', 'LOCAL ONLY') : 'YALNIZ YEREL',
+    roleLabel: window.T2 ? window.T2('Yalnız yerel', 'Local only') : 'Yalnız yerel',
     title: window.T2 ? window.T2('Yerel özet · model çağrılmadı', 'Local summary · no model called') : 'Yerel özet · model çağrılmadı',
     text: text, plain: plainOf(text),
     local: true, round: state.round, streaming: false, model: 'yerel' };
@@ -6822,7 +6827,7 @@ async function summarize(opts = {}) {
   if (!base) return;
   // kapışma modunda özeti aynı model "hakem" rolünde yazar
   const chair = duelOn()
-    ? { ...base, name: (PROVIDERS[base.provider] || base).name, short: 'HAK', roleLabel: 'HAKEM' }
+    ? { ...base, name: (PROVIDERS[base.provider] || base).name, short: 'HAK', roleLabel: 'Hakem' }
     : base;
   // kota bittiği biliniyorsa boşuna istek atma: doğrudan yerel özet
   const q0 = (typeof quotaInfo === 'function') ? quotaInfo() : null;
@@ -6840,7 +6845,7 @@ async function summarize(opts = {}) {
   state.pending = { round: state.round, done: 0, total: 1, summary: true };
   renderAll();
   const g = goalOf();
-  const sys = systemPrompt({ ...chair, duelSide: null, role: 'chair', roleLabel: 'HAKEM', roleBrief: 'tarafsız hakem' }) +
+  const sys = systemPrompt({ ...chair, duelSide: null, role: 'chair', roleLabel: 'Hakem', roleBrief: 'tarafsız hakem' }) +
     (duelOn()
       ? '\n\n## Görev: hakem kararı\n' +
         'İki taraf da aynı modelin iki rolüydü (savunan ve itiraz eden). İki bölüm yaz.\n' +
@@ -6868,7 +6873,7 @@ async function summarize(opts = {}) {
     : 'Şimdi masa özetini yaz (') + g.summaryTitle + ').' });
 
   const msg = { id: uid(), ts: nowISO(), kind: 'summary', personaId: chair.id, name: chair.name, short: chair.short, color: chair.color,
-    roleLabel: duelOn() ? 'HAKEM' : 'BAŞKAN', title: duelOn() ? 'Hakem kararı' : goalOf().summaryTitle, text: '', streaming: true };
+    roleLabel: duelOn() ? 'Hakem' : 'Başkan', title: duelOn() ? 'Hakem kararı' : goalOf().summaryTitle, text: '', streaming: true };
   msg.auto = !!(opts && opts.auto);
   msg.verdict = !!(opts && opts.verdict);
   if (opts && opts.verdict) {
@@ -7263,7 +7268,7 @@ function startSession(topic, files) {
   if (duelOn()) state.settings.chair = duelPid();
   state.autoStopped = null; state.webFallback = false;
   state.lastManual = false;
-  addMessage({ kind: 'msg', personaId: 'user', name: window.T2('Sen', 'You'), short: window.T2('SEN', 'YOU'), color: 'var(--user)', roleLabel: window.T2('MASANIN SAHİBİ', 'TABLE OWNER'), text: topic, plain: plainOf(topic), files: ekler });
+  addMessage({ kind: 'msg', personaId: 'user', name: window.T2('Sen', 'You'), short: window.T2('Sen', 'You'), color: 'var(--user)', roleLabel: window.T2('Masanın sahibi', 'Table owner'), text: topic, plain: plainOf(topic), files: ekler });
   if (isDemoMode() && !tekKeyless()) {
     addMessage({ kind: 'notice', level: 'info', text: window.T2(
       'Demo modu: üç ücretsiz anahtarsız servis cevap veriyor (OVH · LLM7 · Pollinations). Bunlar gerçek cevaptır, hazır metin değildir — ama yavaş ve günlük kotası sınırlı. Kendi anahtarınla tam hız için Ayarlar → Mod: Canlı.',
@@ -9096,7 +9101,7 @@ async function runAgents(opts = {}) {
   addMessage({ kind: 'notice', level: 'info', text: jobs
     ? window.T2('Kaldığı yerden devam · ' + jobs.length + ' adım kaldı · ' + seats.length + ' ajan',
                 'Continue where you left off · ' + jobs.length + ' steps left · ' + seats.length + ' agents')
-    : window.T2('AJANLAR · ' + flowName + ' akışı · ' + seats.length + ' ajan', 'AGENTS · ' + flowName + ' flow · ' + seats.length + ' agents') +
+    : window.T2('Ajanlar · ' + flowName + ' akışı · ' + seats.length + ' ajan', 'AGENTS · ' + flowName + ' flow · ' + seats.length + ' agents') +
     (jobs ? '' : window.T2((cfg.flow === 'devir' ? ' · devir tavanı ' + cfg.hopCap : ' · ' + cfg.passes + ' geçiş') +
       ' · tahmini ' + ajanEstimate() + ' istek' + (state.settings.mode === 'live' ? '' : ' (demo: 0 istek)'),
       (cfg.flow === 'devir' ? ' · pass cap ' + cfg.hopCap : ' · ' + cfg.passes + ' pass' + (cfg.passes > 1 ? 'es' : '')) +
@@ -9544,8 +9549,8 @@ async function ajanMerge(chairP, packets, planText, token, tried) {
     state.transcript = state.transcript.filter(m => m.id !== draft.id); removeMsgDOM(draft.id);
     const yerel = yerelTeslimat(packets, planText);
     const s0 = addMessage({ kind: 'summary', personaId: null, name: window.T2('DivanAI', 'DivanAI'),
-      roleLabel: window.T2('YEREL BİRLEŞTİRME', 'LOCAL MERGE'), color: 'var(--acc)',
-      title: window.T2('EKİP TESLİMİ · ' + packets.length + ' ajan (başkan yazamadı)', 'TEAM DELIVERY · ' + packets.length + ' agents (chair could not write)'),
+      roleLabel: window.T2('Yerel birleştirme', 'Local merge'), color: 'var(--acc)',
+      title: window.T2('Ekip teslimi · ' + packets.length + ' ajan (başkan yazamadı)', 'Team delivery · ' + packets.length + ' agents (chair could not write)'),
       text: yerel, plain: plainOf(yerel) });
     state.ajanResult = yerel;
     state.ajanResultId = s0.id;
@@ -9569,8 +9574,8 @@ async function ajanMerge(chairP, packets, planText, token, tried) {
 
   if (res && res.ok && res.text && res.text.trim()) {
     state.transcript = state.transcript.filter(m => m.id !== draft.id); removeMsgDOM(draft.id);
-    const s = addMessage({ kind: 'summary', personaId: chairP.id, name: chairP.name, roleLabel: 'BAŞKAN',
-      color: chairP.color, title: window.T2('EKİP TESLİMİ · ' + packets.length + ' ajan', 'TEAM DELIVERY · ' + packets.length + ' agents'), text: res.text.trim(), plain: plainOf(res.text), model: res.model });
+    const s = addMessage({ kind: 'summary', personaId: chairP.id, name: chairP.name, roleLabel: 'Başkan',
+      color: chairP.color, title: window.T2('Ekip teslimi · ' + packets.length + ' ajan', 'Team delivery · ' + packets.length + ' agents'), text: res.text.trim(), plain: plainOf(res.text), model: res.model });
     state.ajanResult = res.text.trim();
     state.ajanResultId = s.id;
     renderTranscript();
@@ -9729,7 +9734,7 @@ function renderAjanSetup() {
 
   box.innerHTML =
     '<div class="ajanSetupHead">' +
-      '<div><b>' + window.T2('AJANLAR', 'AGENTS') + '</b> <span>' + window.T2('Her sandalyeye ayrı görev yaz. Ajanlar birbirine teslim paketi bırakarak ilerler.', 'Give each seat its own task. Agents move forward by handing packages to each other.') + '</span></div>' +
+      '<div><b>' + window.T2('Ajanlar', 'Agents') + '</b> <span>' + window.T2('Her sandalyeye ayrı görev yaz. Ajanlar birbirine teslim paketi bırakarak ilerler.', 'Give each seat its own task. Agents move forward by handing packages to each other.') + '</span></div>' +
       '<div class="ajanTpl"><span>' + window.T2('Hazır proje:', 'Ready project:') + '</span>' + tplBtns +
         '<button type="button" class="mini ajanClear" id="ajanClearBtn" title="' + esc(window.T2('Görevleri, proje cümlesini ve konuşmayı temizle', 'Clear the tasks, the project sentence and the conversation')) + '">✦ ' + window.T2('Temizle', 'Clear') + '</button>' +
       '</div>' +
@@ -10369,7 +10374,7 @@ function otoBlokHTML() {
     '<span class="autoTekHint">' + window.T2(
       'Proje cümlesini alttaki kutuya yaz ve gönder: görevler ajana bölünür, kartlarda istediğini değiştir. Hemen bölmek için “Böl”.',
       'Write the project sentence in the message box below and send: tasks are split across the agents, change any of them on the cards. To split right away, press “Split”.') + '</span>' +
-    '<button type="button" class="mini autoBbtn" id="ajanAutoBtn" title="' + esc(window.T2('Alttaki yazı kutusundaki cümleye göre görevleri şimdi böl', 'Split the tasks from the sentence in the message box right now')) + '">✨ ' +
+    '<button type="button" class="mini autoBbtn" id="ajanAutoBtn" title="' + esc(window.T2('Alttaki yazı kutusundaki cümleye göre görevleri şimdi böl', 'Split the tasks from the sentence in the message box right now')) + '">' +
       window.T2('Böl', 'Split') + '</button>' + ozet +
   '</div>';
 }
@@ -11232,7 +11237,7 @@ function renderSeats() {
   const ps = personas();
   const chairId = (duelOn() || tekOn()) ? '' : state.settings.chair;   // Ayna'da iki taraf eşit, Tek'te tek sandalye
   const running = state.phase === 'running';
-  let html = seatHTML({ id: 'user', name: 'Sen', short: 'SEN', color: 'var(--user)', role: 'masanın sahibi', host: true, state: running ? 'queued' : '' });
+  let html = seatHTML({ id: 'user', name: 'Sen', short: 'Sen', color: 'var(--user)', role: 'masanın sahibi', host: true, state: running ? 'queued' : '' });
   for (const p of ps) {
     let st = '';
     if (running) {
@@ -11245,7 +11250,7 @@ function renderSeats() {
     const srcKind = (state.settings.seatSrc || {})[pid0];
     const srcLabel = (srcKind && GATEWAYS[srcKind]) ? GATEWAYS[srcKind].label : '';
     const rTo = (typeof restOf === 'function') ? restOf(restKeyOf(p.provider || p.id)) : null;
-    const ROL_EN = { 'MODERATÖR': 'MODERATOR', 'ANALİST': 'ANALYST', 'ELEŞTİRMEN': 'CRITIC', 'MÜHENDİS': 'ENGINEER', 'ARAŞTIRMACI': 'RESEARCHER', 'BAŞKAN': 'CHAIR' };
+    const ROL_EN = { 'Moderatör': 'Moderator', 'Analist': 'Analyst', 'Eleştirmen': 'Critic', 'Mühendis': 'Engineer', 'Araştırmacı': 'Researcher', 'Başkan': 'Chair' };
     const rol = (window.T2 ? window.T2(p.roleLabel, ROL_EN[p.roleLabel] || p.roleLabel) : p.roleLabel);
     html += seatHTML({ id: p.id, name: p.name, short: p.short, color: p.color, role: rol, chair: p.id === chairId, state: st,
       alt: alt ? alt.model : '', src: srcLabel, rest: rTo ? restClock(rTo.until) : '',
@@ -11273,7 +11278,7 @@ function updateStatus() {
     st.classList.add('done');
     const n = personas().length;
     label.textContent = state.transcript.length > 1 ? 'Masa hazır' : 'Masa kuruluyor';
-    prog.textContent = (state.round ? 'TUR ' + state.round + ' · ' + n + ' KONUŞMACI' : '') + usageText();
+    prog.textContent = (state.round ? 'Tur ' + state.round + ' · ' + n + ' konuşmacı' : '') + usageText();
   }
   // transkript üstündeki canlı şerit
   const strip = $('#liveStrip');
@@ -11293,8 +11298,8 @@ function updateStatus() {
           (p && state.settings.mode === 'live' ? ' <span style="color:var(--dim)">· ' + esc(modelFor(p.id)) + '</span>' : '');
       }
       const pr = $('#liveStripProg');
-      if (pr) pr.textContent = pend.summary ? (window.T2 ? window.T2('ÖZET', 'SUMMARY') : 'ÖZET')
-        : (window.T2 ? window.T2('TUR ', 'ROUND ') : 'TUR ') + (pend.round || state.round) + ' · ' + Math.min((pend.done || 0) + 1, pend.total || 1) + '/' + (pend.total || 1);
+      if (pr) pr.textContent = pend.summary ? (window.T2 ? window.T2('Özet', 'Summary') : 'ÖZET')
+        : (window.T2 ? window.T2('Tur ', 'Round ') : 'TUR ') + (pend.round || state.round) + ' · ' + Math.min((pend.done || 0) + 1, pend.total || 1) + '/' + (pend.total || 1);
     }
   }
 }
@@ -11829,8 +11834,8 @@ function renderHero() {
     const live = !isDemoMode();
     const hasKey = !!(state.settings.api && String(state.settings.api.key || '').trim());
     badge.textContent = live
-      ? (hasKey ? window.T2('CANLI', 'LIVE') : window.T2('CANLI · ANAHTAR YOK', 'LIVE · NO KEY'))
-      : window.T2('DEMO · ANAHTARSIZ', 'DEMO · KEYLESS');
+      ? (hasKey ? window.T2('Canlı', 'Live') : window.T2('Canlı · anahtar yok', 'Live · no key'))
+      : window.T2('Demo · anahtarsız', 'DEMO · KEYLESS');
     badge.classList.toggle('live', live);
   }
 }
@@ -12116,7 +12121,7 @@ function msgNode(m) {
       '<div class="summaryCard">' +
         '<div class="shead"><span class="glyph">' + (state.settings.table === 'ajan' ? '★' : (goalOf().glyph || '★')) + '</span>' +
         '<span class="t">' + esc(m.title || goalOf().summaryTitle) + '</span>' +
-        '<span class="m">' + esc(m.name || '') + ' · ' + esc(m.roleLabel || (window.T2 ? window.T2('BAŞKAN', 'CHAIR') : 'BAŞKAN')) + '</span></div>' +
+        '<span class="m">' + esc(m.name || '') + ' · ' + esc(m.roleLabel || (window.T2 ? window.T2('Başkan', 'Chair') : 'Başkan')) + '</span></div>' +
         '<div class="md"></div>' +
       '</div>';
     return wrap;
@@ -12135,7 +12140,7 @@ function msgNode(m) {
         '<span class="rl">' + esc(m.roleLabel || '') + '</span>' +
         (m.altModel ? '<span class="ml" title="Bu cevabı yedek model yazdı: ' + esc(m.altModel) + '">↺ ' + esc(shortModel(m.altModel)) + '</span>' : '') +
         (m.streaming || !m.text || state.settings.table !== 'ajan' || m.personaId === 'user' || m.personaId === 'system' ? '' :
-          '<button type="button" class="imgBtn" data-imgseed="' + m.id + '" title="Bu cevaptan görsel üret">🖼 Görsel üret</button>') +
+          '<button type="button" class="imgBtn" data-imgseed="' + m.id + '" title="Bu cevaptan görsel üret">Görsel üret</button>') +
         '<span class="rd">' + (m.streaming ? 'yazıyor…' : fmtTime(m.ts)) + '</span>' +
       '</div>' +
       (m.ajanTask ? '<div class="ajanTaskLine"><b>Görev</b> ' + esc(m.ajanTask) + '</div>' : '') +
@@ -12486,11 +12491,11 @@ function ekBoyut(b) {
   return n < 1024 ? n + ' B' : n < 1048576 ? (n / 1024).toFixed(0) + ' KB' : (n / 1048576).toFixed(1) + ' MB';
 }
 function ekSimge(f) {
-  if (f.kind === 'image') return '🖼';
-  if (f.ext === 'pdf') return '📄';
-  if (f.ext === 'docx') return '📝';
-  if (f.ext === 'xlsx') return '📊';
-  if (f.ext === 'pptx') return '📽';
+  if (f.kind === 'image') return 'IMG';
+  if (f.ext === 'pdf') return 'PDF';
+  if (f.ext === 'docx') return 'DOC';
+  if (f.ext === 'xlsx') return 'XLS';
+  if (f.ext === 'pptx') return 'PPT';
   return '📃';
 }
 function ekEtiket(f) {
@@ -12596,7 +12601,7 @@ function send() {
 
   if (!state.transcript.length) { ekleriTemizle(); startSession(v || ekKonu(dosyalar), dosyalar); return; }
 
-  const m = addMessage({ kind: 'msg', personaId: 'user', name: 'Sen', short: 'SEN', color: 'var(--user)', roleLabel: 'MASANIN SAHİBİ', text: v, plain: plainOf(v), files: dosyalar });
+  const m = addMessage({ kind: 'msg', personaId: 'user', name: 'Sen', short: 'Sen', color: 'var(--user)', roleLabel: 'Masanın sahibi', text: v, plain: plainOf(v), files: dosyalar });
   ekleriTemizle();
   appendMsgDOM(m);
   scrollBump(true);
@@ -13067,7 +13072,7 @@ function drawerBodyHTML() {
         '</p>' +
         (typeof klHTML === 'function' ? klHTML() : '') +
         '<div class="keyWipeRow"><button type="button" class="btn sm" id="wipeKeyBtn">' +
-          (window.T2 ? window.T2('🗑 Bu tarayıcıdan sil', '🗑 Delete from this browser') : '🗑 Sil') + '</button>' +
+          (window.T2 ? window.T2('Bu tarayıcıdan sil', 'Delete from this browser') : 'Sil') + '</button>' +
           '<span class="note" style="margin:0">' + (window.T2
             ? window.T2('Anahtarı bu tarayıcının deposundan ve masadaki sandalyelerden siler.', 'Removes the key from this browser’s storage and from every seat.')
             : '') + '</span></div>';
@@ -13119,7 +13124,7 @@ function drawerBodyHTML() {
       '<div class="pinfo">' +
         '<div class="pname"><span class="sw"></span>' + esc(_ad) +
           (isChair ? ' <span class="badge" style="margin-left:2px;color:#e8c27a;border-color:rgba(245,199,106,.35)">' +
-            (window.T2 ? window.T2('BAŞKAN', 'CHAIR') : 'BAŞKAN') + '</span>' : '') + '</div>' +
+            (window.T2 ? window.T2('Başkan', 'Chair') : 'Başkan') + '</span>' : '') + '</div>' +
         '<div class="prole">' + esc(P.roleLabel) +
           /* KOL 136b: KAPALI sandalyede "DeepSeek sandalyede" gibi not çıkmasın —
              canlıda o sandalye masada değil; demo kalıntısı gibi görünüyordu. */
@@ -13267,8 +13272,8 @@ function drawerBodyHTML() {
     const _konusan = tekOn() && pid === ((d.active.includes(d.chair) ? d.chair : d.active[0]) || 'gpt');
     const _baskan = (d.chair === pid);
     h += '<div class="keyrow' + (tekOn() && !_konusan ? ' rolPasif' : '') + '"><div class="kh"><b>' + esc(P.name) + '</b>' +
-      (_baskan ? '<i class="badge chair">' + (window.T2 ? window.T2('BAŞKAN', 'CHAIR') : 'BAŞKAN') + '</i>' : '') +
-      (_konusan ? '<i class="badge speaking">' + (window.T2 ? window.T2('KONUŞAN', 'SPEAKING') : 'KONUŞAN') + '</i>' : '') +
+      (_baskan ? '<i class="badge chair">' + (window.T2 ? window.T2('Başkan', 'Chair') : 'Başkan') + '</i>' : '') +
+      (_konusan ? '<i class="badge speaking">' + (window.T2 ? window.T2('Konuşan', 'Speaking') : 'Konuşan') + '</i>' : '') +
       '<span class="badge" id="roleBadge-' + pid + '">' + esc((o.roleLabel || '').trim() || P.roleLabel) + '</span></div>' +
       '<input class="roleIn" type="text" id="role-' + pid + '" aria-label="' + esc(P.name + ' · ' + (window.T2 ? window.T2('rol etiketi', 'role label') : 'rol')) + '" placeholder="' + esc(window.T2 ? window.T2('örn. ', 'e.g. ') + P.roleLabel : P.roleLabel) + '" value="' + esc(o.roleLabel || '') + '" maxlength="24"/>' +
       '<input class="roleIn" type="text" id="brief-' + pid + '" aria-label="' + esc(P.name + ' · ' + (window.T2 ? window.T2('tek cümlelik görev', 'one-line job') : 'görev')) + '" placeholder="' + esc(ROLES[P.role].brief) + '" value="' + esc(o.brief || '') + '" maxlength="160"/></div>';
@@ -13282,8 +13287,8 @@ function drawerBodyHTML() {
       '<span><b>API anahtarlarını da dosyaya ekle</b><i>Kapalıyken anahtarlar dosyaya <b>hiç yazılmaz</b>. Açarsan dosya açık metin anahtar taşır; kimseyle paylaşma, güvenli yerde tut.</i></span></label>' +
     (backupWithKeys ? '<p class="bkWarn">Dikkat: bu yedekte API anahtarların açık metin olarak var. Dosyayı yalnız kendi cihazında tut — buluta, sohbete, depoya koyma.</p>' : '') +
     '<div class="bkRow">' +
-      '<button type="button" class="btn sm" id="backupSave">⬇ Yedeği indir (.json)</button>' +
-      '<button type="button" class="btn sm" id="backupLoad">⬆ Yedekten yükle</button>' +
+      '<button type="button" class="btn sm" id="backupSave">Yedeği indir (.json)</button>' +
+      '<button type="button" class="btn sm" id="backupLoad">Yedekten yükle</button>' +
     '</div>' +
     '<input type="file" id="backupFile" accept=".json,application/json" hidden/>' +
     '<p class="note">Yedeğe girenler: bağlantı türü, model kimlikleri, roller, üslup, gündem, tur tavanı, görsel ayarları. <b>Konuşma geçmişi girmez</b> (onu menüdeki <b>.md</b> ile ayrıca indirirsin). Yüklerken eksik alan varsa varsayılanla tamamlanır — yedek eski sürümden kalsa da çalışır.</p></div>';
